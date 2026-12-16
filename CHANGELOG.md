@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.6
+
+- Made for Survival Log 1.2.24311.
+
 ## 0.9.5
 
 - Small speed up: when you leave the max satiety, max morale and stamina settings alone, the mod no longer reads your character every second.
