@@ -12,11 +12,15 @@ public sealed record VisitorBlock(bool NoDoorSmasher, bool NoDebtCollector)
     /// <summary>"Midnight Door Pounding" and its three endings.</summary>
     private static readonly HashSet<int> DoorSmasherEvents = new() { 20225, 20226, 20227, 20228 };
 
-    /// <summary>The three "Midnight Visitors" tiers and their choices, the feeding task and its results, the revenge and stalking nights.</summary>
+    /// <summary>
+    /// The three "Midnight Visitors" tiers and their choices, the feeding task and its results, the revenge and stalking
+    /// nights. The Veteran gets one visit of his own instead (71040), which he answers by beating the man off (71041).
+    /// </summary>
     private static readonly HashSet<int> DebtCollectorEvents = new()
     {
         20210, 20211, 20212, 20213, 20214, 20215, 20216, 20217, 20218, 20219, 20220, 20221,
         20223, 20224, 20233, 20234, 20235, 20236, 20237, 20238, 20239, 20240, 20241, 20242, 20243,
+        71040, 71041,
     };
 
     /// <summary>The loan shark's "I'll come by in a few days" warning texts, one per loan size.</summary>

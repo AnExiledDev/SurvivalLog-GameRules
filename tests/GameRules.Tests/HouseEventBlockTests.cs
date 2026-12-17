@@ -10,6 +10,7 @@ public sealed class HouseEventBlockTests
     private const int HeavyRainWageSlave = 40700;
     private const int HeavyRainStudent = 52700;
     private const int HeavyRainWarehouseManager = 62700;
+    private const int HeavyRainVeteran = 71763;
     private const int LeakInTheEaves = 40826;
 
     [Fact]
@@ -29,6 +30,7 @@ public sealed class HouseEventBlockTests
         Assert.True(block.BlocksEvent(HeavyRainWageSlave));
         Assert.True(block.BlocksEvent(HeavyRainStudent));
         Assert.True(block.BlocksEvent(HeavyRainWarehouseManager));
+        Assert.True(block.BlocksEvent(HeavyRainVeteran));
         Assert.False(block.BlocksEvent(LeakInTheEaves));
         Assert.False(block.BlocksEvent(PowerCutWageSlave));
     }

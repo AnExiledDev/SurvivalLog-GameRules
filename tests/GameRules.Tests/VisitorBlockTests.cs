@@ -9,6 +9,8 @@ public sealed class VisitorBlockTests
     private const int MidnightVisitorsSmallLoan = 20210;
     private const int RevengeNight = 20236;
     private const int StalkNight = 20241;
+    private const int VeteranMidnightVisitor = 71040;
+    private const int VeteranBeatsHimOff = 71041;
     private const int LoanWarningText = 20222;
     private const int ColdWaveStrikes = 20200;
     private const int WellDressedVisitor = 20230;
@@ -40,6 +42,8 @@ public sealed class VisitorBlockTests
         Assert.True(block.BlocksEvent(MidnightVisitorsSmallLoan));
         Assert.True(block.BlocksEvent(RevengeNight));
         Assert.True(block.BlocksEvent(StalkNight));
+        Assert.True(block.BlocksEvent(VeteranMidnightVisitor));
+        Assert.True(block.BlocksEvent(VeteranBeatsHimOff));
         Assert.True(block.BlocksText(LoanWarningText));
         Assert.False(block.BlocksEvent(DoorPounding));
     }

@@ -11,10 +11,10 @@ namespace GameRules.Core;
 /// </summary>
 public sealed record PlagueBlock(bool NoPlague, bool NoWorsening)
 {
-    private static readonly HashSet<int> StartEvents = new() { 40600, 52600, 62600 };
-    private static readonly HashSet<int> OutbreakEvents = new() { 40603, 52603, 62603 };
-    private static readonly HashSet<int> WorseningEvents = new() { 40602, 52602, 62602 };
-    private static readonly HashSet<int> EndEvents = new() { 40601, 52601, 62601 };
+    private static readonly HashSet<int> StartEvents = new() { 40600, 52600, 62600, 71600 };
+    private static readonly HashSet<int> OutbreakEvents = new() { 40603, 52603, 62603, 71603 };
+    private static readonly HashSet<int> WorseningEvents = new() { 40602, 52602, 62602, 71602 };
+    private static readonly HashSet<int> EndEvents = new() { 40601, 52601, 62601, 71601 };
 
     public static PlagueBlock Game { get; } = new(NoPlague: false, NoWorsening: false);
 

@@ -11,6 +11,10 @@ public sealed class PlagueBlockTests
     private const int EpidemicSubsides = 40601;
     private const int SecondCharacterFeelingUnwell = 52600;
     private const int ThirdCharacterDiseaseWorsens = 62602;
+    private const int VeteranFeelingUnwell = 71600;
+    private const int VeteranOutbreak = 71603;
+    private const int VeteranDiseaseWorsens = 71602;
+    private const int VeteranEpidemicSubsides = 71601;
     private const int UnrelatedEvent = 20225;
 
     [Fact]
@@ -62,6 +66,21 @@ public sealed class PlagueBlockTests
         Assert.False(block.BlocksEvent(FeelingUnwell, NoPlagueYet));
         Assert.False(block.BlocksEvent(Outbreak, PlagueUnderway));
         Assert.False(block.BlocksEvent(EpidemicSubsides, NoPlagueYet));
+    }
+
+    [Fact]
+    public void The_Veterans_plague_is_stopped_like_the_others()
+    {
+        var noPlague = new PlagueBlock(NoPlague: true, NoWorsening: false);
+        var noWorsening = new PlagueBlock(NoPlague: false, NoWorsening: true);
+
+        Assert.True(noPlague.BlocksEvent(VeteranFeelingUnwell, NoPlagueYet));
+        Assert.True(noPlague.BlocksEvent(VeteranOutbreak, PlagueUnderway));
+        Assert.True(noPlague.BlocksEvent(VeteranDiseaseWorsens, PlagueUnderway));
+        Assert.True(noPlague.BlocksEvent(VeteranEpidemicSubsides, NoPlagueYet));
+        Assert.False(noPlague.BlocksEvent(VeteranEpidemicSubsides, PlagueUnderway));
+        Assert.True(noWorsening.BlocksEvent(VeteranDiseaseWorsens, PlagueUnderway));
+        Assert.False(noWorsening.BlocksEvent(VeteranFeelingUnwell, NoPlagueYet));
     }
 
     [Fact]

@@ -7,6 +7,7 @@
 - Civet Coffee counts as coffee for StimulantStrength and StimulantDailyLimit.
 - Lattes, cappuccinos, the cappuccino and honey coffee she makes, and the four cocktails made with coffee (Night Watch, Sleepless Night, Snowy Night and Night Shift) now count as coffee for StimulantStrength and StimulantDailyLimit.
 - StartWithAllAreasOpen now opens the Veteran's second floor and basement too. The basement door inside his house opens, so he doesn't need the Basement Key.
+- NoStormLeaks, NoPlague, NoPlagueWorsening and NoDebtCollector now work for the Veteran too. He has his own copy of the heavy rain, the plague and the loan shark's visit.
 
 ## 0.9.6
 
