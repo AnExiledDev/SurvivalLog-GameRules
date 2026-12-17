@@ -39,7 +39,7 @@ The solar, battery, device power, power cut and Blackout panic settings are now 
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `StartWithAllAreasOpen` | `false` | Every area you would open with a key or a repair is open as soon as the disaster hits: the second floor and basement for the Wage Slave and the Student, and the second floor, cold storage, garage and both side rooms for the Warehouse Manager. You can walk there and build there right away. The story events that would open them are skipped, along with their rewards. Before the disaster they stay locked, because until then you play in a separate copy of the house with no way onto the other floors. It also works on a save that is already past the disaster. |
+| `StartWithAllAreasOpen` | `false` | Every area you would open with a key or a repair is open as soon as the disaster hits: the second floor and basement for the Wage Slave, the Student and the Veteran, and the second floor, cold storage, garage and both side rooms for the Warehouse Manager. You can walk there and build there right away. The story events that would open them are skipped, along with their rewards. The Veteran's basement door inside the house opens too, so he doesn't need the Basement Key. Before the disaster they stay locked, because until then you play in a separate copy of the house with no way onto the other floors. It also works on a save that is already past the disaster. |
 
 ## Weather
 
@@ -194,8 +194,8 @@ The first time Game Rules starts, it copies these three from Whole Floor Climate
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `StimulantStrength` | `1` | How much stamina coffee, Sports Drink, Adrenaline and Stimulants give, times the normal amount, including what they keep giving over the next hours. 2 is twice as much, and 0 gives no stamina. Item tooltips still show the normal numbers. 0 to 5. |
-| `StimulantDailyLimit` | `0` | How many times a day you can use each kind of coffee, Sports Drink, Adrenaline and Stimulants. Each kind has its own count, so Coffee (Good) and Coffee (Perfect) are counted separately. The count starts over every day. Uses from before you turned it on that day do not count. 0 means no limit. 0 to 10. |
+| `StimulantStrength` | `1` | How much stamina coffee, Sports Drink, Adrenaline and Stimulants give, times the normal amount, including what they keep giving over the next hours. Lattes, cappuccinos and cocktails made with coffee count as coffee. 2 is twice as much, and 0 gives no stamina. Item tooltips still show the normal numbers. 0 to 5. |
+| `StimulantDailyLimit` | `0` | How many times a day you can use each kind of coffee, Sports Drink, Adrenaline and Stimulants. Lattes, cappuccinos and cocktails made with coffee count as coffee. Each kind has its own count, so Coffee (Good) and Coffee (Perfect) are counted separately. The count starts over every day. Uses from before you turned it on that day do not count. 0 means no limit. 0 to 10. |
 
 ## Stats
 

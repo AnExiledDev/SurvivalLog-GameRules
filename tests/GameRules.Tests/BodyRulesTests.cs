@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using GameRules.Core;
 using Xunit;
@@ -119,6 +121,12 @@ public sealed class StaminaChangeTests
 {
     private const float Cost = 0.5f;
     private const float Strength = 2f;
+    private const int SportsDrink = 2131;
+
+    /// <summary>What the tables give: Sports Drink by its buff, a latte by its caffeine, and the listed ones.</summary>
+    private static readonly IReadOnlySet<int> Found = Stimulants.Find(
+        new[] { new ItemUse(SportsDrink, 20020, 0), new ItemUse(12285, Stimulants.CaffeineBuff, 0) },
+        Array.Empty<MixRecipe>());
 
     [Theory]
     [InlineData(StaminaChange.ArgsAction, StaminaChange.SourceAction)]
@@ -126,7 +134,7 @@ public sealed class StaminaChangeTests
     [InlineData(StaminaChange.ArgsNone, StaminaChange.SourceNone)]
     public void A_cost_from_an_action_is_scaled(int args, int source)
     {
-        Assert.Equal(Cost, StaminaChange.Factor(-10f, args, source, 0, Cost, Strength));
+        Assert.Equal(Cost, StaminaChange.Factor(-10f, args, source, 0, Cost, Strength, Found));
     }
 
     [Fact]
@@ -134,39 +142,29 @@ public sealed class StaminaChangeTests
     {
         const int natural = 3;
 
-        Assert.Equal(1f, StaminaChange.Factor(-1f, natural, StaminaChange.SourceNone, 0, Cost, Strength));
+        Assert.Equal(1f, StaminaChange.Factor(-1f, natural, StaminaChange.SourceNone, 0, Cost, Strength, Found));
     }
 
     [Fact]
     public void Stamina_a_buff_takes_is_not_an_action_cost()
     {
-        Assert.Equal(1f, StaminaChange.Factor(-5f, StaminaChange.ArgsNone, StaminaChange.SourceBuff, 24030, Cost, Strength));
-    }
-
-    [Fact]
-    public void A_stimulant_drink_gives_its_scaled_stamina()
-    {
-        const int sportsDrink = 2131;
-
-        Assert.Equal(Strength, StaminaChange.Factor(40f, StaminaChange.ArgsNone, StaminaChange.SourceItem, sportsDrink, Cost, Strength));
+        Assert.Equal(1f, StaminaChange.Factor(-5f, StaminaChange.ArgsNone, StaminaChange.SourceBuff, 24030, Cost, Strength, Found));
     }
 
     [Theory]
-    [InlineData(2921)]
-    [InlineData(13988)]
-    [InlineData(13989)]
-    [InlineData(13990)]
-    public void Kopi_luwak_from_1_2_is_a_stimulant_like_the_other_coffees(int kopiLuwak)
+    [InlineData(SportsDrink)]
+    [InlineData(12285)]
+    public void A_stimulant_drink_found_in_the_tables_gives_its_scaled_stamina(int drink)
     {
-        Assert.Equal(Strength, StaminaChange.Factor(30f, StaminaChange.ArgsNone, StaminaChange.SourceItem, kopiLuwak, Cost, Strength));
+        Assert.Equal(Strength, StaminaChange.Factor(30f, StaminaChange.ArgsNone, StaminaChange.SourceItem, drink, Cost, Strength, Found));
     }
 
     [Fact]
-    public void A_failed_kopi_luwak_gives_no_stamina_so_it_is_no_stimulant()
+    public void A_listed_stimulant_gives_its_scaled_stamina_before_the_tables_are_read()
     {
-        const int failedKopiLuwak = 13991;
+        const int coffee = 7;
 
-        Assert.DoesNotContain(failedKopiLuwak, Stimulants.Items);
+        Assert.Equal(Strength, StaminaChange.Factor(20f, StaminaChange.ArgsNone, StaminaChange.SourceItem, coffee, Cost, Strength, Stimulants.Listed));
     }
 
     [Fact]
@@ -174,7 +172,7 @@ public sealed class StaminaChangeTests
     {
         const int stimulantsBuff = 24040;
 
-        Assert.Equal(Strength, StaminaChange.Factor(5f, StaminaChange.ArgsNone, StaminaChange.SourceBuff, stimulantsBuff, Cost, Strength));
+        Assert.Equal(Strength, StaminaChange.Factor(5f, StaminaChange.ArgsNone, StaminaChange.SourceBuff, stimulantsBuff, Cost, Strength, Found));
     }
 
     [Fact]
@@ -182,16 +180,14 @@ public sealed class StaminaChangeTests
     {
         const int cannedFood = 2001;
 
-        Assert.Equal(1f, StaminaChange.Factor(10f, StaminaChange.ArgsNone, StaminaChange.SourceItem, cannedFood, Cost, Strength));
-        Assert.Equal(1f, StaminaChange.Factor(5f, StaminaChange.ArgsAction, StaminaChange.SourceAction, 5, Cost, Strength));
+        Assert.Equal(1f, StaminaChange.Factor(10f, StaminaChange.ArgsNone, StaminaChange.SourceItem, cannedFood, Cost, Strength, Found));
+        Assert.Equal(1f, StaminaChange.Factor(5f, StaminaChange.ArgsAction, StaminaChange.SourceAction, 5, Cost, Strength, Found));
     }
 
     [Fact]
     public void A_stimulant_id_only_counts_from_its_own_source()
     {
-        const int sportsDrink = 2131;
-
-        Assert.Equal(1f, StaminaChange.Factor(5f, StaminaChange.ArgsNone, StaminaChange.SourceBuff, sportsDrink, Cost, Strength));
+        Assert.Equal(1f, StaminaChange.Factor(5f, StaminaChange.ArgsNone, StaminaChange.SourceBuff, SportsDrink, Cost, Strength, Found));
     }
 
     [Fact]
@@ -199,7 +195,111 @@ public sealed class StaminaChangeTests
     {
         const int adrenaline = 2403;
 
-        Assert.Equal(1f, StaminaChange.Factor(-5f, StaminaChange.ArgsNone, StaminaChange.SourceItem, adrenaline, Cost, Strength));
+        Assert.Equal(1f, StaminaChange.Factor(-5f, StaminaChange.ArgsNone, StaminaChange.SourceItem, adrenaline, Cost, Strength, Found));
+    }
+}
+
+/// <summary>Rows copied from the game's tables in 1.2.24330: each drink's buffs when used, and two mixed drink recipes.</summary>
+public sealed class StimulantsTests
+{
+    private const int Drunk = 20021;
+    private const int TasteOfHome = 24120;
+    private const int AdrenalineBuff = 24030;
+
+    private static readonly ItemUse[] Uses =
+    {
+        new(12285, Stimulants.CaffeineBuff, 0),         // Latte (Perfect)
+        new(12445, Stimulants.CaffeineBuff, 0),         // Cappuccino (Perfect)
+        new(12449, Stimulants.CaffeineBuff, 0),         // Honey Coffee (Perfect)
+        new(13988, Stimulants.CaffeineBuff, 0),         // Civet Coffee (Perfect)
+        new(52445, TasteOfHome, Stimulants.CaffeineBuff), // the cappuccino she makes
+        new(52449, TasteOfHome, Stimulants.CaffeineBuff), // the honey coffee she makes
+        new(2131, 20020, 0),                            // Sports Drink
+        new(2404, 24040, 0),                            // Stimulants
+        new(2403, AdrenalineBuff, 0),                   // Adrenaline
+        new(12428, 0, 0),                               // a coffee that went wrong
+        new(13991, 0, 0),                               // a Civet Coffee that went wrong
+        new(2181, Drunk, 0),                            // vodka
+        new(15621, Drunk, 0),                           // vodka and coffee, mixed
+        new(15600, Drunk, 0),                           // whisky and soda, mixed
+    };
+
+    private static readonly int[] Coffee = { 12425, 12426, 12427, 12428, 13988, 13989, 13990, 13991 };
+
+    private static readonly MixRecipe[] Recipes =
+    {
+        new(new[] { 15621, 15622, 15623 }, new[] { 2181 }.Concat(Coffee).ToArray()),
+        new(new[] { 15600, 15601, 15602 }, new[] { 2137, 2142 }),
+    };
+
+    private static readonly IReadOnlySet<int> Found = Stimulants.Find(Uses, Recipes);
+
+    [Theory]
+    [InlineData(12285)]
+    [InlineData(12445)]
+    [InlineData(12449)]
+    [InlineData(13988)]
+    [InlineData(52445)]
+    [InlineData(52449)]
+    public void A_drink_that_gives_caffeine_is_a_stimulant(int drink)
+    {
+        Assert.Contains(drink, Found);
+    }
+
+    [Theory]
+    [InlineData(2131)]
+    [InlineData(2404)]
+    public void A_drink_that_gives_a_stamina_buff_is_a_stimulant(int drink)
+    {
+        Assert.Contains(drink, Found);
+    }
+
+    [Fact]
+    public void The_stimulants_no_table_marks_are_always_there()
+    {
+        var noTables = Stimulants.Find(Array.Empty<ItemUse>(), Array.Empty<MixRecipe>());
+
+        Assert.Equal(Stimulants.Listed.OrderBy(id => id), noTables.OrderBy(id => id));
+        Assert.Contains(2403, noTables);
+        Assert.Contains(7, noTables);
+    }
+
+    [Theory]
+    [InlineData(12428)]
+    [InlineData(13991)]
+    public void A_coffee_that_went_wrong_gives_no_stamina_so_it_is_no_stimulant(int drink)
+    {
+        Assert.DoesNotContain(drink, Found);
+    }
+
+    [Fact]
+    public void A_drink_that_only_gets_you_drunk_is_no_stimulant()
+    {
+        Assert.DoesNotContain(2181, Found);
+    }
+
+    [Theory]
+    [InlineData(15621)]
+    [InlineData(15622)]
+    [InlineData(15623)]
+    public void Every_quality_of_a_mixed_drink_made_with_coffee_is_a_stimulant(int drink)
+    {
+        Assert.Contains(drink, Found);
+    }
+
+    [Fact]
+    public void A_mixed_drink_with_no_coffee_is_no_stimulant()
+    {
+        Assert.DoesNotContain(15600, Found);
+    }
+
+    [Fact]
+    public void A_new_mixed_drink_made_with_sports_drink_is_a_stimulant()
+    {
+        const int newDrink = 15700;
+        var withSportsDrink = new MixRecipe(new[] { newDrink }, new[] { 2181, 2131 });
+
+        Assert.Contains(newDrink, Stimulants.Find(Uses, new[] { withSportsDrink }));
     }
 }
 
@@ -281,25 +381,27 @@ public sealed class CapKeeperTests
 
 public sealed class BodySettingsTests
 {
+    private static readonly IReadOnlySet<int> Found = new HashSet<int>(Stimulants.Listed) { 2131, 12285 };
+
     [Fact]
     public void The_games_rules_set_no_daily_limit()
     {
-        Assert.Empty(BodySettings.Game.DailyLimitChanges());
+        Assert.Empty(BodySettings.Game.DailyLimitChanges(Found));
     }
 
     [Fact]
     public void A_daily_limit_goes_on_every_stimulant()
     {
-        var changes = (BodySettings.Game with { StimulantDailyLimit = 2 }).DailyLimitChanges();
+        var changes = (BodySettings.Game with { StimulantDailyLimit = 2 }).DailyLimitChanges(Found);
 
-        Assert.Equal(Stimulants.Items.OrderBy(id => id), changes.Keys.OrderBy(id => id));
+        Assert.Equal(Found.OrderBy(id => id), changes.Keys.OrderBy(id => id));
         Assert.All(changes.Values, change => Assert.Equal(2f, change.Apply(0f)));
     }
 
     [Fact]
     public void Each_limit_has_its_own_key()
     {
-        var changes = (BodySettings.Game with { StimulantDailyLimit = 1 }).DailyLimitChanges();
+        var changes = (BodySettings.Game with { StimulantDailyLimit = 1 }).DailyLimitChanges(Found);
 
         Assert.Equal(changes.Count, changes.Values.Select(change => change.Key).Distinct().Count());
         Assert.Equal("DailyMax_2131", changes[2131].Key);
@@ -310,12 +412,21 @@ public sealed class BodySettingsTests
     {
         var keeper = new TableKeeper();
         var key = BodySettings.DailyLimitKey(2131);
-        var limited = (BodySettings.Game with { StimulantDailyLimit = 2 }).DailyLimitChanges();
+        var limited = (BodySettings.Game with { StimulantDailyLimit = 2 }).DailyLimitChanges(Found);
 
         keeper.Target(key, entryId: 1, entryValue: 0f, limited[2131]);
 
-        BodySettings.Game.DailyLimitChanges().TryGetValue(2131, out var off);
+        BodySettings.Game.DailyLimitChanges(Found).TryGetValue(2131, out var off);
 
         Assert.Equal(0f, keeper.Target(key, 1, 2f, off));
+    }
+
+    [Fact]
+    public void The_stimulants_are_looked_up_only_while_a_stimulant_setting_is_on()
+    {
+        Assert.False(BodySettings.Game.NeedsStimulants);
+        Assert.False((BodySettings.Game with { ActionStaminaCost = 0.5f }).NeedsStimulants);
+        Assert.True((BodySettings.Game with { StimulantStrength = 2f }).NeedsStimulants);
+        Assert.True((BodySettings.Game with { StimulantDailyLimit = 1 }).NeedsStimulants);
     }
 }

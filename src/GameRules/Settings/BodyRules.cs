@@ -15,6 +15,13 @@ internal static class BodyRules
         var entries = new Entries(config);
         var limits = new StimulantLimitTable(log);
 
+        var finder = new StimulantFinder(found =>
+        {
+            BodyPatches.UseStimulants(found);
+            limits.UseItems(found);
+        }, log);
+
+        RulesTicker.Checks.Add(finder.Tick);
         RulesTicker.Checks.Add(limits.Tick);
         LoadPass.Redos.Add(limits.Redo);
         RulesTicker.Checks.Add(StatCaps.Tick);
@@ -23,6 +30,7 @@ internal static class BodyRules
         {
             var settings = entries.Read();
 
+            finder.Use(settings);
             limits.Use(settings);
             BodyPatches.Use(hooks, settings);
             StatCaps.Use(hooks, settings);
@@ -68,13 +76,13 @@ internal static class BodyRules
                     new AcceptableValueRange<float>(0f, 3f), SettingTags.WorldRule));
             _stimulantStrength = config.Bind("Stimulants", "StimulantStrength", game.StimulantStrength,
                 new ConfigDescription(
-                    "How much stamina coffee, Sports Drink, Adrenaline and Stimulants give, times the normal amount. This also covers the stamina Sports Drink and Stimulants keep giving over the next hours. 2 is twice as much, and 0 gives no stamina. 1 is the default.\n" +
-                    "「咖啡」、「能量饮料」、「肾上腺激素」和「兴奋剂」恢复的「精力」，为游戏原本的倍数。能量饮料和兴奋剂在之后几小时内持续恢复的精力也一起调整。2 为两倍，0 为不恢复精力。1 为游戏原本的数值。",
+                    "How much stamina coffee, Sports Drink, Adrenaline and Stimulants give, times the normal amount. Lattes, cappuccinos and cocktails made with coffee count as coffee. This also covers the stamina Sports Drink and Stimulants keep giving over the next hours. 2 is twice as much, and 0 gives no stamina. 1 is the default.\n" +
+                    "「咖啡」、「能量饮料」、「肾上腺激素」和「兴奋剂」恢复的「精力」，为游戏原本的倍数。拿铁、卡布奇诺和用咖啡调的鸡尾酒也算咖啡。能量饮料和兴奋剂在之后几小时内持续恢复的精力也一起调整。2 为两倍，0 为不恢复精力。1 为游戏原本的数值。",
                     new AcceptableValueRange<float>(0f, 5f), SettingTags.WorldRule));
             _stimulantDailyLimit = config.Bind("Stimulants", "StimulantDailyLimit", game.StimulantDailyLimit,
                 new ConfigDescription(
-                    "How many times a day you can use each kind of coffee, Sports Drink, Adrenaline and Stimulants. Each kind has its own count, so Coffee (Good) and Coffee (Perfect) are counted separately. The count starts over every day. 0 means no limit, which is the default.\n" +
-                    "每种「咖啡」、「能量饮料」、「肾上腺激素」和「兴奋剂」每天可以使用的次数。每种分开计数，比如不同品质的咖啡各算各的。每天重新计数。0 为不限次数，与游戏原本相同。",
+                    "How many times a day you can use each kind of coffee, Sports Drink, Adrenaline and Stimulants. Lattes, cappuccinos and cocktails made with coffee count as coffee. Each kind has its own count, so Coffee (Good) and Coffee (Perfect) are counted separately. The count starts over every day. 0 means no limit, which is the default.\n" +
+                    "每种「咖啡」、「能量饮料」、「肾上腺激素」和「兴奋剂」每天可以使用的次数。拿铁、卡布奇诺和用咖啡调的鸡尾酒也算咖啡。每种分开计数，比如不同品质的咖啡各算各的。每天重新计数。0 为不限次数，与游戏原本相同。",
                     new AcceptableValueRange<int>(0, 10), SettingTags.WorldRule));
             _extraMaxSatiety = config.Bind("Stats", "ExtraMaxSatiety", game.ExtraMaxSatiety,
                 new ConfigDescription(

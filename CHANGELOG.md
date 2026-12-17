@@ -4,7 +4,9 @@
 
 - Made for Survival Log 1.2.24330.
 - New setting NoDoorZombies under Zombies: no more zombies come to wander by the door after the disaster. Off by default.
-- Kopi Luwak counts as coffee for StimulantStrength and StimulantDailyLimit.
+- Civet Coffee counts as coffee for StimulantStrength and StimulantDailyLimit.
+- Lattes, cappuccinos, the cappuccino and honey coffee she makes, and the four cocktails made with coffee (Night Watch, Sleepless Night, Snowy Night and Night Shift) now count as coffee for StimulantStrength and StimulantDailyLimit.
+- StartWithAllAreasOpen now opens the Veteran's second floor and basement too. The basement door inside his house opens, so he doesn't need the Basement Key.
 
 ## 0.9.6
 

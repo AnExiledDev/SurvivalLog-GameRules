@@ -105,8 +105,8 @@ public sealed class Plugin : BasePlugin
 
     private bool BindAreas() =>
         Config.Bind("Areas", "StartWithAllAreasOpen", false, new ConfigDescription(
-            "Every area you would open with a key or a repair is open as soon as the disaster hits: the second floor and basement for the Wage Slave and the Student, and the second floor, cold storage, garage and both side rooms for the Warehouse Manager. You can walk there and build there right away, and the story events that would open them are skipped, along with their rewards. Before the disaster they stay locked. It also works on a save that is already past the disaster. Takes effect at the next game start.\n" +
-            "所有原本需要钥匙或修理才能打开的区域在灾难发生时立即打开：打工仔和大学生的二楼和地下室，以及仓库管理员的二楼、冷库、车库和两侧的小屋。可以直接走过去并在那里建造，原本用来打开这些区域的剧情事件及其奖励会被跳过。灾难前这些区域仍然锁着。对已经过了灾难的存档同样生效。下次启动游戏时生效。",
+            "Every area you would open with a key or a repair is open as soon as the disaster hits: the second floor and basement for the Wage Slave, the Student and the Veteran, and the second floor, cold storage, garage and both side rooms for the Warehouse Manager. You can walk there and build there right away, and the story events that would open them are skipped, along with their rewards. The Veteran's basement door inside the house opens too, so he doesn't need the Basement Key. Before the disaster they stay locked. It also works on a save that is already past the disaster. Takes effect at the next game start.\n" +
+            "所有原本需要钥匙或修理才能打开的区域在灾难发生时立即打开：打工仔、大学生和退伍军人的二楼和地下室，以及仓库管理员的二楼、冷库、车库和两侧的小屋。可以直接走过去并在那里建造，原本用来打开这些区域的剧情事件及其奖励会被跳过。退伍军人屋里通往地下室的门也会打开，不需要「地下室钥匙」。灾难前这些区域仍然锁着。对已经过了灾难的存档同样生效。下次启动游戏时生效。",
             null, "ModManager.Restart")).Value;
 
     private WeatherSettings BindWeather()

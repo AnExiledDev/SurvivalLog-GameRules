@@ -10,6 +10,7 @@ public sealed class OpenAreasTests
     private const int Student = 2;
     private const int WarehouseManager = 3;
     private const int Veteran = 4;
+    private const int Cat = 5;
     private const int FindSecondFloorKey = 30028;
     private const int RepairTheStairs = 51502;
     private const int ClearTheCellar = 40420;
@@ -62,9 +63,40 @@ public sealed class OpenAreasTests
     }
 
     [Fact]
+    public void A_veteran_run_opens_both_floors_and_unbolts_the_basement_door_in_the_house()
+    {
+        var change = OpenAreas.Plan(Veteran, AfterDisaster, _ => false);
+
+        Assert.Equal(new[] { OpenAreas.SecondFloor, OpenAreas.Basement, OpenAreas.BasementBolt }, change.Add);
+        Assert.Empty(change.Remove);
+    }
+
+    [Fact]
+    public void A_veteran_who_has_used_the_basement_key_only_gets_the_bolt_pulled()
+    {
+        var tags = new HashSet<string> { OpenAreas.SecondFloor, OpenAreas.Basement };
+
+        var change = OpenAreas.Plan(Veteran, AfterDisaster, tags.Contains);
+
+        Assert.Equal(new[] { OpenAreas.BasementBolt }, change.Add);
+    }
+
+    [Fact]
+    public void A_veteran_run_before_the_disaster_is_left_alone()
+    {
+        Assert.True(OpenAreas.Plan(Veteran, BeforeDisaster, _ => false).IsEmpty);
+    }
+
+    [Fact]
+    public void The_veteran_has_no_doors_to_remove()
+    {
+        Assert.Empty(OpenAreas.DoorsToRemove(Veteran, AfterDisaster, _ => true));
+    }
+
+    [Fact]
     public void A_role_with_no_locked_areas_gets_nothing()
     {
-        Assert.True(OpenAreas.Plan(Veteran, AfterDisaster, _ => false).IsEmpty);
+        Assert.True(OpenAreas.Plan(Cat, AfterDisaster, _ => false).IsEmpty);
     }
 
     [Fact]

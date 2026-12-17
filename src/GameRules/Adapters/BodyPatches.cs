@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using ExiledToolkit.Game;
 using GameCore.HotUpdate;
@@ -19,6 +20,7 @@ internal static class BodyPatches
     private static readonly XpScale Xp = new();
     private static float _actionCost = 1f;
     private static float _stimulantStrength = 1f;
+    private static IReadOnlySet<int> _stimulantItems = Stimulants.Listed;
     private static long _heroId;
     private static bool _isXpHooked;
     private static bool _isStaminaHooked;
@@ -74,6 +76,9 @@ internal static class BodyPatches
         }
     }
 
+    /// <summary>Called on the main thread once <see cref="StimulantFinder"/> has found the stimulant items in the tables.</summary>
+    public static void UseStimulants(IReadOnlySet<int> items) => Volatile.Write(ref _stimulantItems, items);
+
     /// <summary>Runs inside the game's call; an escaping exception would reach native code.</summary>
     private static void ScaleXp(ProficiencyType type, ref int baseExp, ref int discoveryExp, ProficiencyExpSource source)
     {
@@ -110,7 +115,8 @@ internal static class BodyPatches
 
             if (hero == 0 || __instance.ownerInstanceId != hero) return;
 
-            value *= StaminaChange.Factor(value, (int)argsType, (int)sourceType, configId, actionCost, stimulantStrength);
+            value *= StaminaChange.Factor(value, (int)argsType, (int)sourceType, configId, actionCost, stimulantStrength,
+                Volatile.Read(ref _stimulantItems));
         }
         catch (Exception ex)
         {

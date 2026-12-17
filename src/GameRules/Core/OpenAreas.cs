@@ -10,9 +10,9 @@ public sealed record AreaChange(IReadOnlyList<string> Add, IReadOnlyList<string>
 }
 
 /// <summary>
-/// Opens every locked area once the disaster has happened. The game opens an area by adding a tag (the Wage Slave's and
-/// Student's second floor and basement, the Warehouse Manager's second floor, cold storage, garage and two side rooms),
-/// and reads that tag for navigation, building and the floor menu, so adding the tags opens the areas. Before the
+/// Opens every locked area once the disaster has happened. The game opens an area by adding a tag (the Wage Slave's,
+/// Student's and Veteran's second floor and basement, the Warehouse Manager's second floor, cold storage, garage and two
+/// side rooms), and reads that tag for navigation, building and the floor menu, so adding the tags opens the areas. Before the
 /// disaster the house is a separate map with no way onto the other floors, so nothing is opened there. The story events
 /// that would open an area again (finding the key, clearing the stairs) are skipped once its tag is there. The Warehouse
 /// Manager's side rooms, cold storage and garage also have a door the game removes when it opens them, so those doors go too.
@@ -26,9 +26,17 @@ public static class OpenAreas
     public const string LeftHut = "WH_HutLOpen";
     public const string Garage = "WH_GarageOpen";
 
+    /// <summary>
+    /// The Veteran's basement door inside the house. It is bolted from the basement side: he opens the outside door with
+    /// the basement key (TAG_FLOOR_B1_UNLOCKED), then pulls the bolt from below, which adds this tag and lets the stairs
+    /// from the house work.
+    /// </summary>
+    public const string BasementBolt = "VET_B1_INNER_OPEN";
+
     private const int WageSlave = 1;
     private const int Student = 2;
     private const int WarehouseManager = 3;
+    private const int Veteran = 4;
 
     private static readonly string[] HouseAreas = { SecondFloor, Basement };
 
@@ -36,6 +44,12 @@ public static class OpenAreas
     private static readonly string[] HouseBlockers = { "TAG_STAIRS_BROKEN", "TAG_CELLAR_BLOCKED" };
 
     private static readonly string[] WarehouseAreas = { SecondFloor, ColdStorage, RightHut, LeftHut, Garage };
+
+    /// <summary>
+    /// The game gives the Veteran his second floor on his first evening and has no story event that opens his basement,
+    /// so nothing needs skipping and no blocker needs clearing.
+    /// </summary>
+    private static readonly string[] VeteranAreas = { SecondFloor, Basement, BasementBolt };
 
     /// <summary>
     /// Each door the Warehouse Manager unlocks with a key, by furniture ID, and the area behind it. The game's open action
@@ -76,6 +90,7 @@ public static class OpenAreas
         {
             WageSlave or Student => (HouseAreas, HouseBlockers),
             WarehouseManager => (WarehouseAreas, Array.Empty<string>()),
+            Veteran => (VeteranAreas, Array.Empty<string>()),
             _ => (Array.Empty<string>(), Array.Empty<string>()),
         };
 

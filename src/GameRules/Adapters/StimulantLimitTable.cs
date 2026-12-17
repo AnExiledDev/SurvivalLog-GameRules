@@ -12,7 +12,8 @@ namespace GameRules.Adapters;
 /// checks it every time an item is used or a queued use starts (ItemManager.IsDailyMaxReached), counts uses only while
 /// it is above 0, and clears the count each new day. The game builds the table once, so one pass writes the limits; it
 /// is tried every two seconds until the table has loaded, and runs again when a setting changes or a save loads. The keeper remembers the game's 0, so turning the limit off
-/// puts it back.
+/// puts it back. Until <see cref="StimulantFinder"/> has found the stimulants in the tables, only the listed ones get a
+/// limit.
 /// </summary>
 internal sealed class StimulantLimitTable
 {
@@ -20,6 +21,8 @@ internal sealed class StimulantLimitTable
     private readonly TablePass _pass = new(retrySeconds: 2f);
     private readonly Action<string> _log;
     private IReadOnlyDictionary<int, TableChange> _changes = new Dictionary<int, TableChange>();
+    private IReadOnlySet<int> _items = Stimulants.Listed;
+    private BodySettings _settings = BodySettings.Game;
     private int _limit;
     private int? _reported;
 
@@ -31,8 +34,17 @@ internal sealed class StimulantLimitTable
     /// <summary>Called on the main thread at start and after each change; the next check writes the new limit.</summary>
     public void Use(BodySettings settings)
     {
+        _settings = settings;
         _limit = Math.Max(0, settings.StimulantDailyLimit);
-        _changes = settings.DailyLimitChanges();
+        _changes = settings.DailyLimitChanges(_items);
+        _pass.Redo();
+    }
+
+    /// <summary>Called on the main thread once the stimulant items are found; the next check writes their limits too.</summary>
+    public void UseItems(IReadOnlySet<int> items)
+    {
+        _items = items;
+        _changes = _settings.DailyLimitChanges(items);
         _pass.Redo();
     }
 
@@ -57,7 +69,7 @@ internal sealed class StimulantLimitTable
 
         var written = 0;
 
-        foreach (var item in Stimulants.Items)
+        foreach (var item in _items)
         {
             if (!rows.TryGetValue(item, out var row) || row == null) continue;
 

@@ -13,7 +13,7 @@ The solar, battery, device power, power cut and Blackout panic settings are now 
 - **Spoilage speed**: food spoils slower or faster, from 0.1x to 5x.
 - **No door-smasher**: the angry neighbour's "Midnight Door Pounding" never happens.
 - **No debt collector**: the loan shark's night visits, warning texts, revenge and stalking nights never happen.
-- **Start with all areas open**: the second floor and basement (Wage Slave, Student), or the second floor, cold storage, garage and both side rooms (Warehouse Manager), open as soon as the disaster hits. You can walk there and build there right away. It works on a save that is already past the disaster too, and on an earlier save once the disaster hits.
+- **Start with all areas open**: the second floor and basement (Wage Slave, Student, Veteran), or the second floor, cold storage, garage and both side rooms (Warehouse Manager), open as soon as the disaster hits. You can walk there and build there right away. It works on a save that is already past the disaster too, and on an earlier save once the disaster hits.
 - **Random weather**: the weather is rolled from chances you set, for example less rain late in the game. Cold waves and story days with set weather don't change.
 - **Whole-floor heat**: running heaters, AC units and stoves can warm the Indoor zone and the Sunroom together, and the Terrace and the Basement can join. This used to be the Whole Floor Climate mod.
 - **Food**: how likely raw food is to make you sick. You can also turn off the Appetite Loss you get from eating the same food, or make it shorter, longer, milder or harsher.
@@ -29,7 +29,7 @@ The solar, battery, device power, power cut and Blackout panic settings are now 
 - **Commissions**: how often new commissions and Aid Platform requests arrive.
 - **Thoughts, morale, crafting and reach**: how often your character thinks out loud, morale from music and perfect harvests, the vase morale limit, full crafting proficiency from lower-level recipes, and how far away you can pick up items.
 - **Skills and stamina**: how much proficiency skills gain, and how much stamina actions cost.
-- **Stimulants**: how much stamina coffee, Sports Drink, Adrenaline and Stimulants give, and how many times a day you can use each one.
+- **Stimulants**: how much stamina coffee, Sports Drink, Adrenaline and Stimulants give, and how many times a day you can use each one. Lattes, cappuccinos and cocktails made with coffee count as coffee.
 - **Satiety and morale**: raise or lower your maximum satiety and morale.
 - **Log file**: the mod writes what it changed, and any failure, to `BepInEx\game-rules.log`.
 
@@ -40,7 +40,7 @@ Game Rules adds no data of its own to your save, and you can remove it at any ti
 - **Spoilage speed and fridges**: a powered fridge that keeps food fresh longer than the room does keeps its own speed. Food that is already sitting somewhere switches to the new speed the next time you move or store it.
 - **Random weather** changes the weather from the next hour on, and the forecast shows the new weather. The same seed always rolls the same weather, so a reload keeps it. Turn it off and restart the game to get the usual weather back.
 - **No debt collector** works best turned on before the loan shark's first visit. A visit already under way finishes as usual.
-- **Start with all areas open** skips the story events that would open those areas (finding the keys, clearing the stairs and the cellar), so their rewards and story are skipped too. An event already under way in a loaded save stays in the event list. Opening both floors may unlock the matching achievement. Building spots unlocked with talents are not changed.
+- **Start with all areas open** skips the story events that would open those areas (finding the keys, clearing the stairs and the cellar), so their rewards and story are skipped too. An event already under way in a loaded save stays in the event list. Opening both floors may unlock the matching achievement. The Veteran's Basement Key has nothing left to open. Building spots unlocked with talents are not changed.
 - **Start with all areas open** only opens areas after the disaster. Before the disaster you play in a separate copy of the house, and that copy has no way onto the other floors or into the locked rooms. So the areas open when the disaster hits, and before that they stay locked like they normally are.
 - **Whole-floor heat** makes rooms warm up more easily, so anything that needs a warm room is easier to reach.
 - **Rat visit chance** does not apply during a Rat Infestation.
