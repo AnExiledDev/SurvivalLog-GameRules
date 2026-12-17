@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.7
+
+- Made for Survival Log 1.2.24330.
+- New setting NoDoorZombies under Zombies: no more zombies come to wander by the door after the disaster. Off by default.
+- Kopi Luwak counts as coffee for StimulantStrength and StimulantDailyLimit.
+
 ## 0.9.6
 
 - Made for Survival Log 1.2.24311.

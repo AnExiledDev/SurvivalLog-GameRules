@@ -111,6 +111,7 @@ The first time Game Rules starts, it copies these three from Whole Floor Climate
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `NoStrayZombies` | `false` | Stray zombies never come between hordes. |
+| `NoDoorZombies` | `false` | No more zombies come to wander by the door after the disaster. The ones already there stay until you kill them, and they still join a horde. |
 | `StrayZombieStartDay` | `7` | The day stray zombies start coming. 1 to 100. |
 | `StrayZombieCooldownHours` | `4` | In-game hours between stray zombie visits. 0 to 48. |
 | `StrayZombieMaxPerDay` | `3` | Most stray zombie visits in a day. 1 to 10. |

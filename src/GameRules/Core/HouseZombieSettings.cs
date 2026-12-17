@@ -17,7 +17,8 @@ public sealed record HouseZombieSettings(
     float StrayZombieLeaderChance,
     float StrayZombieLoot,
     bool NoAdaptiveWaves,
-    float WaveLoot)
+    float WaveLoot,
+    bool NoDoorZombies)
 {
     /// <summary>The day stray zombies start coming on, as the player counts days (the first day is 1).</summary>
     public const int GameStrayZombieStartDay = 7;
@@ -43,7 +44,8 @@ public sealed record HouseZombieSettings(
         StrayZombieLeaderChance: 1f,
         StrayZombieLoot: 1f,
         NoAdaptiveWaves: false,
-        WaveLoot: 1f);
+        WaveLoot: 1f,
+        NoDoorZombies: false);
 
     public HouseEventBlock Events => new(NoStormLeaks);
 
@@ -60,6 +62,10 @@ public sealed record HouseZombieSettings(
         if (StrayZombieMaxAlive != GameStrayZombieMaxAlive) yield return new SetTo("StrayZombieMaxAlive", StrayZombieMaxAlive);
         if (StrayZombieLoot <= 0f) yield return new SetTo("StrayZombieLootGroupId", 0f);
         if (NoAdaptiveWaves) yield return new SetTo("SiegeElastic_Enable", 0f);
+
+        // The zombies that wander by the door after the disaster (new in 1.2). The game reads this switch on each check,
+        // so turning it on stops new ones; ones already there stay until they are killed.
+        if (NoDoorZombies) yield return new SetTo("DoorWanderEnabled", 0f);
 
         foreach (var change in WaveLootScale.Changes(WaveLoot)) yield return change;
     }

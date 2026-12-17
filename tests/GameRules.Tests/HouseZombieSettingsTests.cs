@@ -26,6 +26,23 @@ public sealed class HouseZombieSettingsTests
     }
 
     [Fact]
+    public void No_door_zombies_turns_off_the_zombies_that_wander_by_the_door()
+    {
+        var changes = (HouseZombieSettings.Game with { NoDoorZombies = true }).TableChanges().ToList();
+
+        Assert.Equal(0f, Value(changes, "DoorWanderEnabled", 1f));
+        Assert.DoesNotContain(changes, change => change.Key == "StrayZombieEnabled");
+    }
+
+    [Fact]
+    public void No_stray_zombies_leaves_the_door_zombies_alone()
+    {
+        var changes = (HouseZombieSettings.Game with { NoStrayZombies = true }).TableChanges().ToList();
+
+        Assert.DoesNotContain(changes, change => change.Key == "DoorWanderEnabled");
+    }
+
+    [Fact]
     public void Stray_zombie_days_hours_and_counts_replace_the_games_values()
     {
         var settings = HouseZombieSettings.Game with

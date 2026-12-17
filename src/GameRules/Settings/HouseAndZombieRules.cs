@@ -32,6 +32,7 @@ internal static class HouseAndZombieRules
         log($"cold weather is {settings.ColdWaveStrength:0.##}x as cold as usual");
         log($"personal cold resistance gets {settings.ColdResistBonus} extra level(s)");
         log(StrayZombieLine(settings));
+        log(settings.NoDoorZombies ? "no new zombies wander by the door after the disaster" : "zombies wander by the door after the disaster like they normally do");
         log($"stray zombie leaders come at {settings.StrayZombieLeaderChance:0.##}x the game's chance");
         log($"a killed stray zombie drops {settings.StrayZombieLoot:0.##}x the game's loot");
         log(settings.NoAdaptiveWaves ? "zombie hordes always come at full strength" : "zombie hordes adapt to your defenses like they normally do");
@@ -52,6 +53,7 @@ internal static class HouseAndZombieRules
         private readonly ConfigEntry<float> _coldWaveStrength;
         private readonly ConfigEntry<int> _coldResistBonus;
         private readonly ConfigEntry<bool> _noStrayZombies;
+        private readonly ConfigEntry<bool> _noDoorZombies;
         private readonly ConfigEntry<int> _strayZombieStartDay;
         private readonly ConfigEntry<int> _strayZombieCooldownHours;
         private readonly ConfigEntry<int> _strayZombieMaxPerDay;
@@ -81,6 +83,9 @@ internal static class HouseAndZombieRules
             _noStrayZombies = config.Bind("Zombies", "NoStrayZombies", game.NoStrayZombies,
                 new ConfigDescription("Stray zombies never wander up to the house between zombie hordes. Zombie hordes still come. Off leaves the game as it is.\n" +
                 "零散丧尸不会在「尸潮」之间游荡到房子附近。尸潮照常来袭。关闭后与游戏原本相同。", null, SettingTags.WorldRule));
+            _noDoorZombies = config.Bind("Zombies", "NoDoorZombies", game.NoDoorZombies,
+                new ConfigDescription("No more zombies come to wander by the door after the disaster. The ones already there stay until you kill them, and they still join a zombie horde. Off leaves the game as it is.\n" +
+                "灾难之后不会再有丧尸来门口游荡。已经在门口的丧尸会留到你把它们消灭为止，尸潮来袭时它们仍会加入。关闭后与游戏原本相同。", null, SettingTags.WorldRule));
             _strayZombieStartDay = config.Bind("Zombies", "StrayZombieStartDay", game.StrayZombieStartDay,
                 new ConfigDescription(
                     "The day stray zombies start wandering up to the house. 7 is the default.\n" +
@@ -123,7 +128,7 @@ internal static class HouseAndZombieRules
             All = new ConfigEntryBase[]
             {
                 _noStormLeaks, _coldWaveStrength, _coldResistBonus,
-                _noStrayZombies, _strayZombieStartDay, _strayZombieCooldownHours, _strayZombieMaxPerDay, _strayZombieMaxAlive,
+                _noStrayZombies, _noDoorZombies, _strayZombieStartDay, _strayZombieCooldownHours, _strayZombieMaxPerDay, _strayZombieMaxAlive,
                 _strayZombieLeaderChance, _strayZombieLoot, _noAdaptiveWaves, _waveLoot,
             };
         }
@@ -142,6 +147,7 @@ internal static class HouseAndZombieRules
             _strayZombieLeaderChance.Value,
             _strayZombieLoot.Value,
             _noAdaptiveWaves.Value,
-            _waveLoot.Value);
+            _waveLoot.Value,
+            _noDoorZombies.Value);
     }
 }

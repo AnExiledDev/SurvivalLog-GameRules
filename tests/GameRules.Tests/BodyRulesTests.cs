@@ -151,6 +151,24 @@ public sealed class StaminaChangeTests
         Assert.Equal(Strength, StaminaChange.Factor(40f, StaminaChange.ArgsNone, StaminaChange.SourceItem, sportsDrink, Cost, Strength));
     }
 
+    [Theory]
+    [InlineData(2921)]
+    [InlineData(13988)]
+    [InlineData(13989)]
+    [InlineData(13990)]
+    public void Kopi_luwak_from_1_2_is_a_stimulant_like_the_other_coffees(int kopiLuwak)
+    {
+        Assert.Equal(Strength, StaminaChange.Factor(30f, StaminaChange.ArgsNone, StaminaChange.SourceItem, kopiLuwak, Cost, Strength));
+    }
+
+    [Fact]
+    public void A_failed_kopi_luwak_gives_no_stamina_so_it_is_no_stimulant()
+    {
+        const int failedKopiLuwak = 13991;
+
+        Assert.DoesNotContain(failedKopiLuwak, Stimulants.Items);
+    }
+
     [Fact]
     public void A_stimulant_buff_ticking_gives_its_scaled_stamina()
     {

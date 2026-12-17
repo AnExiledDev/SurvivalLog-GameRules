@@ -22,7 +22,7 @@ The solar, battery, device power, power cut and Blackout panic settings are now 
 - **Sickness**: turn off the Outbreak crisis, or only its worsening, and set the Wind Chill and High Temperature chances in a cold wave.
 - **The house**: no heavy rain leaks.
 - **Cold**: how cold cold waves are, and extra levels of Personal Cold Resistance.
-- **Stray zombies**: turn them off, or set their start day, the time between visits, visits per day, how many at once, how often a crawler leads them, and what they drop.
+- **Stray zombies**: turn them off, or set their start day, the time between visits, visits per day, how many at once, how often a crawler leads them, and what they drop. You can also stop the zombies that wander by the door after the disaster.
 - **Hordes**: story hordes can always come at full strength, and you can set how much loot hordes leave.
 - **Neighbour and companion**: they never die, or the rescue deadline comes later. They can also drop condition more slowly, pull through near death more often, and lose less affinity for food they dislike. The basket can come back sooner with more gifts, and the neighbour's crises can come less often.
 - **Strangers you support**: how much trust they lose, how often mishaps hit them, and which mishaps can happen.
@@ -57,7 +57,7 @@ The first time it starts, Game Rules copies your heat sharing settings from Whol
 
 ## Requirements
 
-- Survival Log 1.2.24311. It is built for this version, and a game update can break it until the mod is updated.
+- Survival Log 1.2.24330. It is built for this version, and a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.25.0 or newer. Game Rules does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart, and it lets each world keep its own rules.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
