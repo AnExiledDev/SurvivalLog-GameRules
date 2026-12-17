@@ -2,7 +2,8 @@
 
 ## 0.9.7
 
-- Made for Survival Log 1.2.24330.
+- **Warning:** needs Exiled's Toolkit 0.25.0 or newer. Update the Toolkit first.
+- Made for Survival Log 1.2.24402.
 - New setting NoDoorZombies under Zombies: no more zombies come to wander by the door after the disaster. Off by default.
 - Civet Coffee counts as coffee for StimulantStrength and StimulantDailyLimit.
 - Lattes, cappuccinos, the cappuccino and honey coffee she makes, and the four cocktails made with coffee (Night Watch, Sleepless Night, Snowy Night and Night Shift) now count as coffee for StimulantStrength and StimulantDailyLimit.
