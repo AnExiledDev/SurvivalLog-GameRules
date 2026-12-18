@@ -25,6 +25,7 @@ internal static class BodyRules
         RulesTicker.Checks.Add(limits.Tick);
         LoadPass.Redos.Add(limits.Redo);
         RulesTicker.Checks.Add(StatCaps.Tick);
+        LoadPass.Redos.Add(StatCaps.Redo);
 
         LiveSettings.Watch(() =>
         {

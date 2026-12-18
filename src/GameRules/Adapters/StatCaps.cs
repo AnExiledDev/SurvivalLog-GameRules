@@ -13,18 +13,19 @@ namespace GameRules.Adapters;
 /// 0x3083c90), so the mod adds it again. A load (LoadGame, 0x3083760) puts back a satiety or morale above the game's
 /// maximum without checking it, and the next stat change would cut it down to the maximum, so the points go back on
 /// right after the load. Both hook targets were checked in GameAssembly.dll: no relative jump or call in their first
-/// 14 bytes. Also keeps <see cref="BodyPatches.HeroId"/> current. Static because Harmony patches are.
+/// 14 bytes. Also keeps <see cref="BodyPatches.HeroId"/> current. The player and their id change only at a start of
+/// play (a load, a new game, a trip out and the way home, all through AgentManager.StartBattle), at a new character and
+/// at a setting change, so the check runs only after one of those and retries each frame until the player exists.
+/// Static because Harmony patches are.
 /// </summary>
 internal static class StatCaps
 {
-    private const float CheckSeconds = 1f;
-
     private static readonly object Gate = new();
     private static readonly CapKeeper Satiety = new();
     private static readonly CapKeeper Morale = new();
     private static int _extraSatiety;
     private static int _extraMorale;
-    private static float _nextCheckAt;
+    private static volatile bool _isChanged = true;
     private static bool _isHooked;
     private static PatchKit? _hooks;
 
@@ -39,7 +40,7 @@ internal static class StatCaps
             _extraMorale = settings.ExtraMaxMorale;
         }
 
-        _nextCheckAt = 0f;
+        _isChanged = true;
 
         if ((settings.ExtraMaxSatiety == 0 && settings.ExtraMaxMorale == 0) || _isHooked) return;
 
@@ -51,25 +52,37 @@ internal static class StatCaps
             consequence: "a satiety or morale saved above the game's maximum may drop to it after a load");
     }
 
+    /// <summary>Added to <see cref="LoadPass.Redos"/>: each start of play may bring a new player id.</summary>
+    public static void Redo() => _isChanged = true;
+
     public static void Tick(float now)
     {
-        if (now < _nextCheckAt) return;
+        if (!_isChanged) return;
 
-        _nextCheckAt = now + CheckSeconds;
-
-        if (IsAtGameRule() && !BodyPatches.NeedsHero) return;
+        if (IsAtGameRule() && !BodyPatches.NeedsHero)
+        {
+            _isChanged = false;
+            return;
+        }
 
         var role = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetLeadingRole();
 
         BodyPatches.HeroId = role?.InstanceId ?? 0;
 
-        if (role == null || IsAtGameRule()) return;
+        if (role == null) return;
+
+        if (IsAtGameRule())
+        {
+            _isChanged = false;
+            return;
+        }
 
         var attributes = AgentTools.GetAgentComponent<AttributeComponent>(role);
 
         if (attributes?.AttrDict == null) return;
 
         Apply(attributes);
+        _isChanged = false;
     }
 
     /// <summary>With no extra wanted and none added, there is nothing to add or take back, so the player is not read.</summary>
@@ -107,6 +120,8 @@ internal static class StatCaps
                 Satiety.Forget(character);
                 Morale.Forget(character);
             }
+
+            _isChanged = true;
         }
         catch (Exception ex)
         {
@@ -127,7 +142,7 @@ internal static class StatCaps
         }
         catch (Exception ex)
         {
-            _hooks?.Fail("adding the extra maximum after a load, the next check adds it a moment later", ex);
+            _hooks?.Fail("adding the extra maximum after a load, the next start of play or setting change adds it", ex);
         }
     }
 }
