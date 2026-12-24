@@ -1,0 +1,394 @@
+{
+  "format": 1,
+  "language": "ja-JP",
+  "name": "日本語",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "GameRules.about.Name": {
+      "en": "Game Rules",
+      "zh": "游戏规则",
+      "text": "Game Rules"
+    },
+    "GameRules.about.Description": {
+      "en": "Change some of the game's rules: restarts, mold, food spoilage, skill XP, stamina, stimulants, maximum satiety and morale, night visitors, locked areas, the weather and heat sharing.",
+      "zh": "修改游戏的一些规则：重生次数、霉菌、食物腐败、熟练度、精力、兴奋剂、饱腹和心态上限、夜间访客、锁住的区域、天气和热量共享。",
+      "text": "ゲームのルールの一部を変更します。やり直しの回数、カビ、食べ物の傷み、スキルの経験値、スタミナ、興奮剤、満腹度と士気の最大値、夜の訪問者、閉ざされた区域、天気、暖房の共有が対象です。"
+    },
+    "GameRules.config.Areas.StartWithAllAreasOpen": {
+      "en": "Every area you would open with a key or a repair is open as soon as the disaster hits: the second floor and basement for the Wage Slave, the Student and the Veteran, and the second floor, cold storage, garage and both side rooms for the Warehouse Manager. You can walk there and build there right away, and the story events that would open them are skipped, along with their rewards. The Veteran's basement door inside the house opens too, so he doesn't need the Basement Key. Before the disaster they stay locked. It also works on a save that is already past the disaster. Takes effect at the next game start.",
+      "zh": "所有原本需要钥匙或修理才能打开的区域在灾难发生时立即打开：打工仔、大学生和退伍军人的二楼和地下室，以及仓库管理员的二楼、冷库、车库和两侧的小屋。可以直接走过去并在那里建造，原本用来打开这些区域的剧情事件及其奖励会被跳过。退伍军人屋里通往地下室的门也会打开，不需要「地下室钥匙」。灾难前这些区域仍然锁着。对已经过了灾难的存档同样生效。下次启动游戏时生效。",
+      "text": "鍵や修理で開けるすべての区域が、災害が起きるとすぐに開きます。社畜、大学生、退役軍人は2階と地下室、倉庫管理人は2階、冷蔵倉庫、ガレージ、両側の小部屋です。すぐに入って建築でき、本来その区域を開けるストーリーイベントは報酬ごとスキップされます。退役軍人の家の中にある地下室のドアも開くので、地下室の鍵は要りません。災害前は閉ざされたままです。すでに災害を過ぎたセーブデータでも有効です。次回のゲーム起動から反映されます。"
+    },
+    "GameRules.config.Climate.IndoorAndSunroom": {
+      "en": "Running AC units, heaters and stoves in the Indoor zone or the Sunroom warm both. Off leaves each one warming only its own zone.",
+      "zh": "室内或阳光房中运行的空调、电暖器和暖炉会同时温暖这两处。关闭后各自只温暖所在的区域，与游戏原本相同。",
+      "text": "室内またはサンルームで動いているエアコン、ヒーター、ストーブが、両方の区域を暖めます。オフにすると、それぞれ自分の区域だけを暖めます。"
+    },
+    "GameRules.config.Climate.Terrace": {
+      "en": "The Terrace shares heat with the Indoor zone. Normally the Terrace gets no heat from devices at all. With this on, it gets the device heat of every zone sharing with Indoor, and devices on the Terrace warm those zones too.",
+      "zh": "露台加入室内的共享范围。游戏本身不给露台任何设备热量。开启后露台获得整个共享范围的设备热量，露台上的设备也会温暖共享范围。",
+      "text": "テラスが室内と熱を共有します。通常、テラスは装置の熱をまったく受けません。オンにすると、室内と共有しているすべての区域の装置の熱を受け、テラスの装置もそれらの区域を暖めます。"
+    },
+    "GameRules.config.Climate.Basement": {
+      "en": "The Basement shares heat with the Indoor zone: its devices warm the zones sharing with Indoor, and their devices warm the Basement. Off leaves the Basement with its own heat.",
+      "zh": "地下室加入室内的共享范围：地下室的设备温暖共享范围，共享范围的设备也温暖地下室。关闭后地下室保持自己的热量，与游戏原本相同。",
+      "text": "地下室が室内と熱を共有します。地下室の装置が室内と共有している区域を暖め、それらの区域の装置も地下室を暖めます。オフにすると、地下室は自分の熱だけになります。"
+    },
+    "GameRules.config.Cold.ColdWaveStrength": {
+      "en": "How cold cold waves, frosty clear days and cold rain are, times the normal cold, rounded to whole steps. 0 makes them no colder than a mild day, and 2 is twice as cold. It changes how cold you feel, how plants grow and whether supported strangers count the day as cold. The weather and the forecast don't change. 1 is the default.",
+      "zh": "「寒潮」、霜晴、寒晴、凛晴和寒雨的寒冷程度，为游戏原本的倍数，取整到游戏的等级：0 为与温和的日子一样，2 为两倍寒冷。影响你感受到的寒冷、植物生长，以及你支援的陌生人是否算作寒冷天。天气和天气预报与游戏原本相同。1 为游戏原本的数值。",
+      "text": "寒波、霜の降りる晴れの日、冷たい雨の寒さです。通常の寒さに対する倍率で、段階単位に丸められます。0なら穏やかな日と同じ寒さになり、2なら2倍の寒さです。感じる寒さ、作物の育ち方、支援中の見知らぬ人がその日を寒い日と数えるかどうかが変わります。天気と天気予報は変わりません。デフォルトは1です。"
+    },
+    "GameRules.config.Cold.ColdResistBonus": {
+      "en": "Extra levels of Personal Cold Resistance for your character, added to any from talents: each level makes the cold feel one step milder. 0 is the default.",
+      "zh": "角色额外获得的「个人抗寒」等级，与天赋给予的相加：每一级让寒冷的感受减轻一档。0 为游戏原本的数值。",
+      "text": "キャラクターに追加される「個人の寒さへの耐性」のレベルです。才能で得た分に加算され、1レベルごとに寒さの感じ方が1段階やわらぎます。デフォルトは0です。"
+    },
+    "GameRules.config.Commissions.CommissionChance": {
+      "en": "How likely a new commission is to arrive each day, times the normal chance. 0.5 is half as often, and 1.4 is close to every day. 1 is the default.",
+      "zh": "每天收到新委托的几率，为游戏原本的倍数。0.5 为一半，1.4 接近每天都有。1 为游戏原本的数值。",
+      "text": "毎日、新しい依頼が届く確率です。通常の確率に対する倍率です。0.5なら半分、1.4ならほぼ毎日届きます。デフォルトは1です。"
+    },
+    "GameRules.config.Commissions.AidPlatformChance": {
+      "en": "How likely a new request is to appear on the Aid Platform each day, times the normal chance. 0.5 is half as often, and 1.4 is close to every day. 1 is the default.",
+      "zh": "「救助平台」每天出现新求助的几率，为游戏原本的倍数。0.5 为一半，1.4 接近每天都有。1 为游戏原本的数值。",
+      "text": "毎日、救助プラットフォームに新しい要請が出る確率です。通常の確率に対する倍率です。0.5なら半分、1.4ならほぼ毎日出ます。デフォルトは1です。"
+    },
+    "GameRules.config.Companions.NeverDie": {
+      "en": "The neighbour and your companion never die. When one of them would die, she stays at her weakest instead and can still be rescued.",
+      "zh": "邻居和同行者不会死亡。游戏原本会让她死去时，她会停留在最虚弱的状态，仍然可以被救助。",
+      "text": "隣人と同行者が死ななくなります。死ぬはずの時は、代わりに最も弱った状態にとどまり、その後も助けられます。"
+    },
+    "GameRules.config.Companions.RescueDeadline": {
+      "en": "The day after the disaster on which the neighbour and your companion die if you have not started helping them. 21 is the default.",
+      "zh": "灾难后的第几天，如果还没开始帮助邻居和同行者，她们就会死去。21 为游戏原本的数值。",
+      "text": "隣人と同行者を助け始めていない場合に、2人が死ぬ日です。災害後の何日目かで指定します。デフォルトは21です。"
+    },
+    "GameRules.config.Companions.DeclineTime": {
+      "en": "How long the neighbour and your companion take to drop one condition level when you send nothing, times the normal time (48 game hours): 2 is twice as slow. 1 is the default.",
+      "zh": "不送物资时，邻居和同行者的状况下降一级所需的时间，为游戏原本的倍数（48 游戏小时）：2 为下降慢一倍。1 为游戏原本的数值。",
+      "text": "何も送らない時に、隣人と同行者の状態が1段階下がるまでの時間です。通常の時間（ゲーム内48時間）に対する倍率で、2なら下がる速さが半分になります。デフォルトは1です。"
+    },
+    "GameRules.config.Companions.BasketReturnTime": {
+      "en": "How long the basket takes to come back after you send it, times the normal time (16 to 18 game hours, less when she is weak): 0.5 is twice as fast. 1 is the default.",
+      "zh": "送出后「篮子」回来所需的时间，为游戏原本的倍数（16 到 18 游戏小时，虚弱时更短）：0.5 为快一倍。1 为游戏原本的数值。",
+      "text": "かごを送ってから戻ってくるまでの時間です。通常の時間（ゲーム内16から18時間、相手が弱っていると短くなる）に対する倍率で、0.5なら2倍早く戻ります。デフォルトは1です。"
+    },
+    "GameRules.config.Companions.CrisisChance": {
+      "en": "How likely the neighbour is to ask for help with a crisis after two days without a basket, times the normal chance (25%). 0 means never. 1 is the default.",
+      "zh": "两天没有收到「篮子」后，邻居遇到「危机」向你求助的几率，为游戏原本的倍数（25%）。0 为永不发生。1 为游戏原本的数值。",
+      "text": "かごが2日間届かなかった隣人が、危機に陥って助けを求めてくる確率です。通常の確率（25%）に対する倍率です。0なら起こりません。デフォルトは1です。"
+    },
+    "GameRules.config.Companions.DislikePenalty": {
+      "en": "Affinity the neighbour and your companion lose when you send food they dislike. 0 means none. 1 is the default.",
+      "zh": "送去邻居和同行者不喜欢的食物时失去的好感度。0 为不减少。1 为游戏原本的数值。",
+      "text": "隣人と同行者に嫌いな食べ物を送った時に下がる親密度です。0なら下がりません。デフォルトは1です。"
+    },
+    "GameRules.config.Companions.StruggleCount": {
+      "en": "How many times the neighbour and your companion can pull through when near death, if you send enough food in time. 0 means none. 3 is the default.",
+      "zh": "邻居和同行者濒死时，如果你及时送去足够的食物，她们能挺过来的次数。0 为没有。3 为游戏原本的数值。",
+      "text": "死にかけた隣人と同行者が、十分な食べ物を間に合うように送れば持ちこたえられる回数です。0なら一度も持ちこたえられません。デフォルトは3です。"
+    },
+    "GameRules.config.Companions.ReturnGifts": {
+      "en": "How many gifts the neighbour sends back in the basket, times the normal count (one gift per 10 value you send): 2 is about twice as many. 1 is the default.",
+      "zh": "邻居放在「篮子」里回赠的礼物数量，为游戏原本的倍数（你送出的每 10 点价值回赠一件）：2 为大约两倍。1 为游戏原本的数值。",
+      "text": "隣人がかごに入れて返してくれる贈り物の数です。通常の数（送った価値10ごとに1個）に対する倍率で、2なら約2倍です。デフォルトは1です。"
+    },
+    "GameRules.config.Crafting.FullCraftingXp": {
+      "en": "Recipes below your crafting level still give full proficiency. With it off, recipes one to four levels below yours give less, like they normally do.",
+      "zh": "低于你生产等级的配方仍然给予全部「熟练度」。关闭后，比你低一到四级的配方给予的熟练度会减少，与游戏原本相同。",
+      "text": "自分の製作レベルより低いレシピでも、熟練度を満額もらえます。オフにすると、通常どおり1から4レベル低いレシピの熟練度は少なくなります。"
+    },
+    "GameRules.config.Food.RawFoodSickChance": {
+      "en": "How likely raw food is to make you sick with Diarrhea and the like, times the normal chance. 0 means raw food never makes you sick. 1 is the default.",
+      "zh": "生吃食物后生病（「腹泻」等）的几率，为游戏原本的倍数。0 为永不生病。1 为游戏原本的数值。",
+      "text": "生の食べ物で下痢などの病気になる確率です。通常の確率に対する倍率です。0なら生の食べ物で病気になりません。デフォルトは1です。"
+    },
+    "GameRules.config.Food.NoFoodFatigue": {
+      "en": "Eating the same food again and again never causes Appetite Loss, and Appetite Loss you already have clears within moments. Off leaves the game as it is.",
+      "zh": "反复吃同一种食物不会再导致「厌食」，已有的厌食也会很快消除。关闭后与游戏原本相同。",
+      "text": "同じ食べ物を何度食べても食欲不振にならず、すでにある食欲不振もすぐに消えます。オフならゲーム本来のままです。"
+    },
+    "GameRules.config.Food.FoodFatigueLength": {
+      "en": "How long Appetite Loss lasts and how much each repeat meal adds to it, times the normal time: 0.5 is half as long. 1 is the default.",
+      "zh": "「厌食」持续的时间以及每次重复进食增加的时间，为游戏原本的倍数：0.5 为一半。1 为游戏原本的数值。",
+      "text": "食欲不振が続く時間と、同じものを食べるたびに延びる時間です。通常の時間に対する倍率で、0.5なら半分です。デフォルトは1です。"
+    },
+    "GameRules.config.Food.FoodFatiguePenalty": {
+      "en": "How much Appetite Loss cuts what food gives you, times the normal cut. Normally food gives half while you have Appetite Loss. 0 means no cut, and 2 means the food gives nothing. 1 is the default.",
+      "zh": "「厌食」时食物效果减少的程度，为游戏原本的倍数（游戏原本减半）：0 为不减少，2 为食物没有任何效果。1 为游戏原本的数值。",
+      "text": "食欲不振が食べ物の効果をどれだけ減らすかです。通常の減少量に対する倍率です。通常、食欲不振の間は食べ物の効果が半分になります。0なら減らず、2なら食べ物の効果がなくなります。デフォルトは1です。"
+    },
+    "GameRules.config.House.NoStormLeaks": {
+      "en": "Heavy rain never leaks in through the windows (the Heavy Rain event never comes). Off leaves the game as it is.",
+      "zh": "暴雨不会再从窗缝渗入（「暴雨侵袭」事件不会出现），不需要处理漏雨。关闭后与游戏原本相同。",
+      "text": "大雨でも窓から雨漏りしなくなります（「大雨」イベントが起きません）。オフならゲーム本来のままです。"
+    },
+    "GameRules.config.Mold.StopMoldSpread": {
+      "en": "Mold no longer spreads to the food next to it. Mold that is already there still clears as usual.",
+      "zh": "霉菌不再蔓延到旁边的食物。已有的霉菌仍会照常消退。",
+      "text": "カビが隣の食べ物に広がらなくなります。すでにあるカビは、いつもどおり消えていきます。"
+    },
+    "GameRules.config.Mold.MoldSprayRadius": {
+      "en": "How many cells around the sprayed cell the Disinfectant Spray also cleans. 0 cleans only the cell you spray. 1 is the default.",
+      "zh": "「消毒喷雾」除了喷洒的格子外，还能清理周围多少格。0 为只清理喷洒的格子。1 为游戏原本的数值。",
+      "text": "消毒スプレーが、吹きかけたマスの周囲何マスまで一緒にきれいにするかです。0なら吹きかけたマスだけです。デフォルトは1です。"
+    },
+    "GameRules.config.Mold.MoldSprayCost": {
+      "en": "How many uses of the Disinfectant Spray it takes to clean one moldy item. 1 is the default and the lowest you can set.",
+      "zh": "清理一件发霉物品需要消耗「消毒喷雾」的次数。1 为游戏原本的数值，也是最低值。",
+      "text": "カビたアイテム1個をきれいにするのに使う消毒スプレーの回数です。デフォルトは1で、これが最小値です。"
+    },
+    "GameRules.config.Mold.MoldyFoodSpoilSpeed": {
+      "en": "How fast moldy food spoils, times the normal speed. Moldy food normally spoils much faster than fresh food, and 0.2 brings it close to the speed of fresh food. 1 is the default.",
+      "zh": "发霉食物的腐坏速度，为游戏原本的倍数。发霉食物本来就比新鲜食物腐坏得快得多，0.2 约等于新鲜食物的速度。1 为游戏原本的数值。",
+      "text": "カビた食べ物が傷む速さです。通常の速さに対する倍率です。カビた食べ物は通常、新鮮な食べ物よりずっと早く傷みます。0.2なら新鮮な食べ物に近い速さになります。デフォルトは1です。"
+    },
+    "GameRules.config.Mold.MoldSpreadInterval": {
+      "en": "The time between mold spreads, times the normal time: 2 spreads half as often, 0.5 twice as often. 1 is the default.",
+      "zh": "「霉菌」两次扩散之间的时间，为游戏原本的倍数：2 为扩散频率减半，0.5 为两倍频率。1 为游戏原本的数值。",
+      "text": "カビが広がってから次に広がるまでの時間です。通常の時間に対する倍率で、2なら広がる頻度が半分、0.5なら2倍になります。デフォルトは1です。"
+    },
+    "GameRules.config.Mold.MoldSpreadItems": {
+      "en": "The most items mold spreads to each time it spreads. The game adds more when mold is severe. 2 is the default.",
+      "zh": "「霉菌」每次扩散最多感染的物品数量。霉菌严重时游戏会再增加。2 为游戏原本的数值。",
+      "text": "カビが1回に広がるアイテムの最大数です。カビがひどい時は、ゲームがさらに増やします。デフォルトは2です。"
+    },
+    "GameRules.config.Mold.MoldSeedsDay1": {
+      "en": "How many items turn moldy when mold first appears. The game adds more when mold is severe. 3 is the default.",
+      "zh": "「霉菌」刚出现时发霉的物品数量。霉菌严重时游戏会再增加。3 为游戏原本的数值。",
+      "text": "カビが最初に発生した時にカビるアイテムの数です。カビがひどい時は、ゲームがさらに増やします。デフォルトは3です。"
+    },
+    "GameRules.config.Morale.MoraleGains": {
+      "en": "Morale from finishing a song on the music player and from a perfect harvest, times the normal amount. 0 gives none. 1 is the default.",
+      "zh": "听完一首歌和完美收获带来的「心态」，为游戏原本的倍数。0 为不增加。1 为游戏原本的数值。",
+      "text": "音楽プレーヤーで1曲聴き終えた時と、完璧な収穫をした時に得られる士気です。通常の量に対する倍率です。0なら得られません。デフォルトは1です。"
+    },
+    "GameRules.config.Morale.VaseMoraleCap": {
+      "en": "The limit on morale from vases, times the normal limit: 2 lets twice as many vases count. 1 is the default.",
+      "zh": "花瓶带来的「心态」上限，为游戏原本的倍数：2 为可以计入两倍数量的花瓶。1 为游戏原本的数值。",
+      "text": "花瓶から得られる士気の上限です。通常の上限に対する倍率で、2なら2倍の数の花瓶まで効果があります。デフォルトは1です。"
+    },
+    "GameRules.config.Rats.RatVisitChance": {
+      "en": "How likely a rat is to visit each day, times the normal chance, including the extra chance from stored food and its cap. 0 means rats never visit. 1 is the default. During a Rat Infestation the game still sends rats to every food store.",
+      "zh": "每天老鼠来访的几率，为游戏原本的倍数，储存食物带来的额外几率及其上限也一同调整。0 为老鼠永不来访。1 为游戏原本的数值。「鼠患」期间游戏仍会让老鼠光顾每一处存放食物的地方。",
+      "text": "毎日ネズミがやって来る確率です。通常の確率に対する倍率で、保管中の食べ物による追加の確率とその上限にもかかります。0ならネズミは来ません。デフォルトは1です。「ネズミの大発生」の間は、これまでどおり食べ物を置いたすべての場所にネズミが来ます。"
+    },
+    "GameRules.config.Rats.RatEscapeTime": {
+      "en": "How long a visiting rat stays before it escapes, times the normal time: 2 gives you twice as long to catch it. 1 is the default.",
+      "zh": "来访的老鼠逃走前停留的时间，为游戏原本的倍数：2 为有两倍的时间抓住它。1 为游戏原本的数值。",
+      "text": "やって来たネズミが逃げるまでの時間です。通常の時間に対する倍率で、2なら捕まえられる時間が2倍になります。デフォルトは1です。"
+    },
+    "GameRules.config.Reach.PickupReach": {
+      "en": "How far away you can pick up dropped items, times the normal distance: 2 is twice as far. 1 is the default.",
+      "zh": "拾取掉落物的距离，为游戏原本的倍数：2 为两倍远。1 为游戏原本的数值。",
+      "text": "落ちているアイテムを拾える距離です。通常の距離に対する倍率で、2なら2倍遠くから拾えます。デフォルトは1です。"
+    },
+    "GameRules.config.Restarts.NoRestartLimit": {
+      "en": "Restarts never run out. However many you use, you always have the full number left. Off keeps the normal limit. Takes effect at the next game start.",
+      "zh": "重生次数不会用完：无论用了多少次，始终保留游戏原本的全部次数。关闭后使用游戏原本的次数上限。下次启动游戏时生效。",
+      "text": "やり直しの回数が減らなくなります。何回使っても、常に最大回数が残ります。オフなら通常の上限のままです。次回のゲーム起動から反映されます。"
+    },
+    "GameRules.config.Sickness.NoPlague": {
+      "en": "The Outbreak crisis never comes: no Feeling Unwell, no outbreak and no worsening. If one has already started in your save, it gets no worse and ends like it normally would. Off leaves the game as it is.",
+      "zh": "「疫病」危机不会到来：不会出现「身体不舒服」、疫病发作和「疫病加重」。如果存档中疫病已经开始，它不会再加重，并照常在「疫病消退」时结束。关闭后与游戏原本相同。",
+      "text": "「感染拡大」の危機が来なくなります。「体調不良」も、発症も、悪化も起きません。セーブデータですでに始まっている場合は、それ以上悪化せず、通常どおりに終わります。オフならゲーム本来のままです。"
+    },
+    "GameRules.config.Sickness.NoPlagueWorsening": {
+      "en": "The Outbreak crisis still comes but never reaches Disease Worsens, even if rats are left alone. Off leaves the game as it is.",
+      "zh": "「疫病」危机仍会到来，但即使放任老鼠不管，也不会出现「疫病加重」。关闭后与游戏原本相同。",
+      "text": "「感染拡大」の危機は来ますが、ネズミを放っておいても「病気の悪化」にはなりません。オフならゲーム本来のままです。"
+    },
+    "GameRules.config.Sickness.WindChillChance": {
+      "en": "How likely you are to catch Wind Chill in a cold wave without heating, times the normal chance. 0 means never. 1 is the default. Wind Chill you already have runs its course.",
+      "zh": "寒潮中没有取暖时患上「风寒」的几率，为游戏原本的倍数。0 为永不患上。1 为游戏原本的数值。已经患上的风寒照常持续到结束。",
+      "text": "寒波の間に暖房なしで過ごした時、「冷え」になる確率です。通常の確率に対する倍率です。0ならなりません。デフォルトは1です。すでになっている「冷え」は、治るまで続きます。"
+    },
+    "GameRules.config.Sickness.FeverChance": {
+      "en": "How likely you are to get a High Temperature in a cold wave without heating, times the normal chance. 0 means never. 1 is the default. A High Temperature you already have runs its course.",
+      "zh": "寒潮中没有取暖时「发烧」的几率，为游戏原本的倍数。0 为永不发烧。1 为游戏原本的数值。已经发烧的照常持续到结束。",
+      "text": "寒波の間に暖房なしで過ごした時、「高熱」になる確率です。通常の確率に対する倍率です。0ならなりません。デフォルトは1です。すでに出ている「高熱」は、治るまで続きます。"
+    },
+    "GameRules.config.Skills.SkillXp": {
+      "en": "How much proficiency every skill gains, times the normal amount. 2 levels your skills twice as fast and 0.5 half as fast. 0 means skills gain nothing. You can use it together with FullCraftingXp. 1 is the default.",
+      "zh": "所有技能获得的「熟练度」，为游戏原本的倍数。2 为升级速度翻倍，0.5 为速度减半。0 为技能不再获得熟练度。可以与 FullCraftingXp 一起使用。1 为游戏原本的数值。",
+      "text": "すべてのスキルが得る熟練度です。通常の量に対する倍率です。2ならスキルが2倍の速さで、0.5なら半分の速さで上がります。0ならスキルは熟練度を得られません。FullCraftingXpと一緒に使えます。デフォルトは1です。"
+    },
+    "GameRules.config.Spoilage.SpoilageSpeed": {
+      "en": "How fast food spoils, times the normal speed: 0.5 is half as fast, 2 is twice as fast. 1 is the default. Fridges that keep food slower than the room keep their own speed. Food already lying somewhere picks up a new speed the next time it is moved or stored.",
+      "zh": "食物腐败的速度，为游戏原本速度的倍数：0.5 为一半速度，2 为两倍速度。1 为游戏原本的数值。比房间保鲜更好的冰箱保持自己的速度。已经放好的食物在下次移动或存放时才会换成新的速度。",
+      "text": "食べ物が傷む速さです。通常の速さに対する倍率で、0.5なら半分、2なら2倍の速さです。デフォルトは1です。部屋に置くより長持ちする冷蔵庫は、冷蔵庫自体の速さのままです。すでに置いてある食べ物は、次に動かすかしまった時に新しい速さになります。"
+    },
+    "GameRules.config.Stamina.ActionStaminaCost": {
+      "en": "How much stamina your actions cost, such as crafting, building, searching and working at furniture, times the normal cost. 0.5 is half the cost, and 0 means actions cost no stamina. Stamina you lose over time or from a buff doesn't change. 1 is the default.",
+      "zh": "制作、建造、搜索、使用家具等行动消耗的「精力」，为游戏原本的倍数。0.5 为消耗一半，0 为行动不消耗精力。随时间流逝或因状态失去的精力不受影响。1 为游戏原本的数值。",
+      "text": "製作、建築、捜索、家具での作業などの行動で使うスタミナです。通常の消費量に対する倍率です。0.5なら半分、0なら行動でスタミナを使いません。時間の経過やバフで減るスタミナは変わりません。デフォルトは1です。"
+    },
+    "GameRules.config.Stats.ExtraMaxSatiety": {
+      "en": "Points added to your maximum satiety. At 50 you can eat 50 more before you are full. A negative number lowers the maximum. 0 is the default.",
+      "zh": "「饱腹（上限）」增加的点数。设为 50 时，吃饱前可以多吃 50 点。负数为降低上限。0 为游戏原本的数值。",
+      "text": "満腹度の最大値に加えるポイントです。50なら、満腹になるまでに50多く食べられます。マイナスの値にすると最大値が下がります。デフォルトは0です。"
+    },
+    "GameRules.config.Stats.ExtraMaxMorale": {
+      "en": "Points added to your maximum morale. A negative number lowers the maximum. 0 is the default.",
+      "zh": "「心态（上限）」增加的点数。负数为降低上限。0 为游戏原本的数值。",
+      "text": "士気の最大値に加えるポイントです。マイナスの値にすると最大値が下がります。デフォルトは0です。"
+    },
+    "GameRules.config.Stimulants.StimulantStrength": {
+      "en": "How much stamina coffee, Sports Drink, Adrenaline and Stimulants give, times the normal amount. Lattes, cappuccinos and cocktails made with coffee count as coffee. This also covers the stamina Sports Drink and Stimulants keep giving over the next hours. 2 is twice as much, and 0 gives no stamina. 1 is the default.",
+      "zh": "「咖啡」、「能量饮料」、「肾上腺激素」和「兴奋剂」恢复的「精力」，为游戏原本的倍数。拿铁、卡布奇诺和用咖啡调的鸡尾酒也算咖啡。能量饮料和兴奋剂在之后几小时内持续恢复的精力也一起调整。2 为两倍，0 为不恢复精力。1 为游戏原本的数值。",
+      "text": "コーヒー、スポーツドリンク、アドレナリン、興奮剤で得られるスタミナです。通常の量に対する倍率です。ラテ、カプチーノ、コーヒー入りのカクテルもコーヒーに含まれます。スポーツドリンクと興奮剤がその後の数時間に与え続けるスタミナも対象です。2なら2倍、0ならスタミナを得られません。デフォルトは1です。"
+    },
+    "GameRules.config.Stimulants.StimulantDailyLimit": {
+      "en": "How many times a day you can use each kind of coffee, Sports Drink, Adrenaline and Stimulants. Lattes, cappuccinos and cocktails made with coffee count as coffee. Each kind has its own count, so Coffee (Good) and Coffee (Perfect) are counted separately. The count starts over every day. 0 means no limit, which is the default.",
+      "zh": "每种「咖啡」、「能量饮料」、「肾上腺激素」和「兴奋剂」每天可以使用的次数。拿铁、卡布奇诺和用咖啡调的鸡尾酒也算咖啡。每种分开计数，比如不同品质的咖啡各算各的。每天重新计数。0 为不限次数，与游戏原本相同。",
+      "text": "コーヒー、スポーツドリンク、アドレナリン、興奮剤を、種類ごとに1日に何回使えるかです。ラテ、カプチーノ、コーヒー入りのカクテルもコーヒーに含まれます。種類ごとに別々に数えるので、コーヒー（良い）とコーヒー（完璧）は別の扱いです。回数は毎日リセットされます。0なら無制限で、これがデフォルトです。"
+    },
+    "GameRules.config.Strangers.TrustLoss": {
+      "en": "How much trust strangers you support lose each day when they go hungry or their letters go unanswered, times the normal loss. 0 means trust never drops. 1 is the default.",
+      "zh": "你支援的陌生人在挨饿或来信没有回复时每天失去的「信赖」，为游戏原本的倍数。0 为信赖永不下降。1 为游戏原本的数值。",
+      "text": "支援中の見知らぬ人が、空腹の時や手紙の返事をもらえない時に、毎日失う信頼度です。通常の減少量に対する倍率です。0なら信頼度は下がりません。デフォルトは1です。"
+    },
+    "GameRules.config.Strangers.MishapChance": {
+      "en": "How likely strangers you support are to suffer a mishap each day, times the normal chance. 0 means never. 1 is the default.",
+      "zh": "你支援的陌生人每天「遭灾」的几率，为游戏原本的倍数。0 为永不遭灾。1 为游戏原本的数值。",
+      "text": "支援中の見知らぬ人が、毎日災難に遭う確率です。通常の確率に対する倍率です。0なら遭いません。デフォルトは1です。"
+    },
+    "GameRules.config.Strangers.NoRatMishap": {
+      "en": "Strangers you support never suffer this mishap: rats get into their food. Off lets it happen like it normally does.",
+      "zh": "你支援的陌生人不会遭遇这种灾祸：老鼠偷吃食物。关闭后与游戏原本相同。",
+      "text": "支援中の見知らぬ人が「ネズミに食べ物を食べられる」災難に遭わなくなります。オフなら通常どおり起こります。"
+    },
+    "GameRules.config.Strangers.NoFireMishap": {
+      "en": "Strangers you support never suffer this mishap: a fire burns their materials. Off lets it happen like it normally does.",
+      "zh": "你支援的陌生人不会遭遇这种灾祸：「失火」烧掉材料。关闭后与游戏原本相同。",
+      "text": "支援中の見知らぬ人が「火事で素材が燃える」災難に遭わなくなります。オフなら通常どおり起こります。"
+    },
+    "GameRules.config.Strangers.NoTheftMishap": {
+      "en": "Strangers you support never suffer this mishap: someone steals their materials. Off lets it happen like it normally does.",
+      "zh": "你支援的陌生人不会遭遇这种灾祸：材料被人偷走。关闭后与游戏原本相同。",
+      "text": "支援中の見知らぬ人が「誰かに素材を盗まれる」災難に遭わなくなります。オフなら通常どおり起こります。"
+    },
+    "GameRules.config.Strangers.NoFacilityMishap": {
+      "en": "Strangers you support never suffer this mishap: something in their shelter breaks. Off lets it happen like it normally does.",
+      "zh": "你支援的陌生人不会遭遇这种灾祸：住处的设施损坏。关闭后与游戏原本相同。",
+      "text": "支援中の見知らぬ人が「住まいの設備が壊れる」災難に遭わなくなります。オフなら通常どおり起こります。"
+    },
+    "GameRules.config.Strangers.NoPestMishap": {
+      "en": "Strangers you support never suffer this mishap: pests eat their seeds. Off lets it happen like it normally does.",
+      "zh": "你支援的陌生人不会遭遇这种灾祸：虫害吃掉种子。关闭后与游戏原本相同。",
+      "text": "支援中の見知らぬ人が「害虫に種を食べられる」災難に遭わなくなります。オフなら通常どおり起こります。"
+    },
+    "GameRules.config.Strangers.NoInjuryMishap": {
+      "en": "Strangers you support never suffer this mishap: they get hurt and use up medicine. Off lets it happen like it normally does.",
+      "zh": "你支援的陌生人不会遭遇这种灾祸：受伤并用掉药品。关闭后与游戏原本相同。",
+      "text": "支援中の見知らぬ人が「けがをして薬を使ってしまう」災難に遭わなくなります。オフなら通常どおり起こります。"
+    },
+    "GameRules.config.Thoughts.ThoughtFrequency": {
+      "en": "How often your character thinks out loud and the guide chats, times the normal rate: 0.5 is half as often, 2 is twice as often. 1 is the default.",
+      "zh": "角色自言自语和引导随机闲聊的频率，为游戏原本的倍数：0.5 为一半，2 为两倍。1 为游戏原本的数值。",
+      "text": "キャラクターの独り言と、ガイドの雑談の頻度です。通常の頻度に対する倍率で、0.5なら半分、2なら2倍です。デフォルトは1です。"
+    },
+    "GameRules.config.Visitors.NoDoorSmasher": {
+      "en": "The angry neighbour never comes pounding on your door at night (Midnight Door Pounding).",
+      "zh": "愤怒的邻居不会在深夜来砸门（「深夜砸门」）。",
+      "text": "怒った隣人が夜にドアを叩きに来なくなります（「深夜のドア叩き」）。"
+    },
+    "GameRules.config.Visitors.NoDebtCollector": {
+      "en": "The loan shark never comes to collect: no warning text, no Midnight Visitors, no revenge nights, so a loan never has to be paid back. Best turned on before the first visit.",
+      "zh": "放贷人不会上门催收：没有警告短信，没有「深夜来客」，也没有报复的夜晚。借来的钱不用还。最好在第一次上门前开启。",
+      "text": "闇金業者が取り立てに来なくなります。警告のメッセージも、「深夜の来客」も、報復の夜もないので、借りたお金を返す必要がなくなります。最初の訪問より前にオンにするのがおすすめです。"
+    },
+    "GameRules.config.Waves.NoAdaptiveWaves": {
+      "en": "Story zombie hordes always come at full strength. The game otherwise sends a weaker horde when your defenses are not ready for it. Off leaves the game as it is.",
+      "zh": "剧情「尸潮」总是以全部强度来袭。游戏原本会在你的防御还没准备好时派来较弱的尸潮。关闭后与游戏原本相同。",
+      "text": "ストーリーのゾンビの大群が、常に全力で襲ってきます。通常は、防衛の準備が足りない時、ゲームが弱めの大群を送ります。オフならゲーム本来のままです。"
+    },
+    "GameRules.config.Waves.WaveLoot": {
+      "en": "How much loot a zombie horde leaves for the zombies you kill, times the normal amount. 2 gives more kinds of item and more of each for the same kills, up to twice the normal limits. 1 is the default.",
+      "zh": "「尸潮」按击杀数量留下的「战利品」，为游戏原本的倍数：2 为同样的击杀获得更多种类和数量的物品，上限为游戏原本的两倍。1 为游戏原本的数值。",
+      "text": "倒したゾンビに応じて、ゾンビの大群が残す戦利品の量です。通常の量に対する倍率です。2なら同じ数を倒してもアイテムの種類と個数が増え、通常の上限の2倍まで出ます。デフォルトは1です。"
+    },
+    "GameRules.config.Weather.RandomWeather": {
+      "en": "Rolls new weather for the 100-day story from the chances below, instead of the usual fixed weather. Cold waves and story days with set weather don't change, and the difficulty still makes weather milder or harsher. Endless mode is not changed. Takes effect at the next game start, from the first hour you play, and the forecast shows the new weather.",
+      "zh": "按下方的概率为 100 天剧情重新生成天气，取代游戏固定的天气。寒潮和剧情固定天气的日子与游戏原本相同，难度仍会让天气变好或变差。无尽模式不受影响。下次启动游戏时生效，从进入游戏后的第一个小时起，天气预报也会随之改变。",
+      "text": "100日間のストーリーの天気を、いつもの固定の天気の代わりに、下の確率で新しく決めます。寒波と、天気が決まっているストーリーの日は変わりません。難易度によって天気が穏やかになったり厳しくなったりするのも同じです。エンドレスモードは変わりません。次回のゲーム起動後、プレイを始めた最初の1時間から反映され、天気予報にも新しい天気が出ます。"
+    },
+    "GameRules.config.Weather.WeatherSeed": {
+      "en": "Any whole number. The same number always rolls the same weather, so a reload keeps it. Change it to get different weather. Takes effect at the next game start.",
+      "zh": "任意整数。相同的数字总是生成相同的天气，所以读档后保持不变。换一个数字即可得到不同的天气。下次启动游戏时生效。",
+      "text": "好きな整数を入れます。同じ数字ならいつも同じ天気になるので、ロードし直しても変わりません。別の天気にしたい時は数字を変えてください。次回のゲーム起動から反映されます。"
+    },
+    "GameRules.config.Weather.ClearChance": {
+      "en": "The chance of Clear with RandomWeather on. The chances are shares, so they don't have to add up to 100. 0 means never. Takes effect at the next game start.",
+      "zh": "开启 RandomWeather 后「晴天」的概率。各项概率按比例分配，加起来不必等于 100。0 表示从不出现。下次启动游戏时生效。",
+      "text": "RandomWeatherがオンの時に「晴れ」になる確率です。各確率は割合として扱うので、合計が100でなくてもかまいません。0なら出ません。次回のゲーム起動から反映されます。"
+    },
+    "GameRules.config.Weather.CloudyChance": {
+      "en": "The chance of Cloudy with RandomWeather on. The chances are shares, so they don't have to add up to 100. 0 means never. Takes effect at the next game start.",
+      "zh": "开启 RandomWeather 后「阴天」的概率。各项概率按比例分配，加起来不必等于 100。0 表示从不出现。下次启动游戏时生效。",
+      "text": "RandomWeatherがオンの時に「くもり」になる確率です。各確率は割合として扱うので、合計が100でなくてもかまいません。0なら出ません。次回のゲーム起動から反映されます。"
+    },
+    "GameRules.config.Weather.RainChance": {
+      "en": "The chance of Rainy with RandomWeather on. The chances are shares, so they don't have to add up to 100. 0 means never. Takes effect at the next game start.",
+      "zh": "开启 RandomWeather 后「雨天」的概率。各项概率按比例分配，加起来不必等于 100。0 表示从不出现。下次启动游戏时生效。",
+      "text": "RandomWeatherがオンの時に「雨」になる確率です。各確率は割合として扱うので、合計が100でなくてもかまいません。0なら出ません。次回のゲーム起動から反映されます。"
+    },
+    "GameRules.config.Weather.HeavyRainChance": {
+      "en": "The chance of Heavy Rain with RandomWeather on. The chances are shares, so they don't have to add up to 100. 0 means never. Takes effect at the next game start.",
+      "zh": "开启 RandomWeather 后「暴雨」的概率。各项概率按比例分配，加起来不必等于 100。0 表示从不出现。下次启动游戏时生效。",
+      "text": "RandomWeatherがオンの時に「大雨」になる確率です。各確率は割合として扱うので、合計が100でなくてもかまいません。0なら出ません。次回のゲーム起動から反映されます。"
+    },
+    "GameRules.config.Weather.ContinuousRainChance": {
+      "en": "The chance of Continuous Rain with RandomWeather on. The chances are shares, so they don't have to add up to 100. 0 means never. Takes effect at the next game start.",
+      "zh": "开启 RandomWeather 后「持续阴雨」的概率。各项概率按比例分配，加起来不必等于 100。0 表示从不出现。下次启动游戏时生效。",
+      "text": "RandomWeatherがオンの時に「長雨」になる確率です。各確率は割合として扱うので、合計が100でなくてもかまいません。0なら出ません。次回のゲーム起動から反映されます。"
+    },
+    "GameRules.config.Weather.SmogChance": {
+      "en": "The chance of Heavy Smog with RandomWeather on. The chances are shares, so they don't have to add up to 100. 0 means never. Takes effect at the next game start.",
+      "zh": "开启 RandomWeather 后「大雾霾天」的概率。各项概率按比例分配，加起来不必等于 100。0 表示从不出现。下次启动游戏时生效。",
+      "text": "RandomWeatherがオンの時に「濃いスモッグ」になる確率です。各確率は割合として扱うので、合計が100でなくてもかまいません。0なら出ません。次回のゲーム起動から反映されます。"
+    },
+    "GameRules.config.Zombies.NoStrayZombies": {
+      "en": "Stray zombies never wander up to the house between zombie hordes. Zombie hordes still come. Off leaves the game as it is.",
+      "zh": "零散丧尸不会在「尸潮」之间游荡到房子附近。尸潮照常来袭。关闭后与游戏原本相同。",
+      "text": "ゾンビの大群が来ない間に、はぐれゾンビが家に近づいてこなくなります。ゾンビの大群はこれまでどおり来ます。オフならゲーム本来のままです。"
+    },
+    "GameRules.config.Zombies.NoDoorZombies": {
+      "en": "No more zombies come to wander by the door after the disaster. The ones already there stay until you kill them, and they still join a zombie horde. Off leaves the game as it is.",
+      "zh": "灾难之后不会再有丧尸来门口游荡。已经在门口的丧尸会留到你把它们消灭为止，尸潮来袭时它们仍会加入。关闭后与游戏原本相同。",
+      "text": "災害後、ドアの前をうろつくゾンビが新しく来なくなります。すでにいるゾンビは倒すまで残り、ゾンビの大群が来れば加わります。オフならゲーム本来のままです。"
+    },
+    "GameRules.config.Zombies.StrayZombieStartDay": {
+      "en": "The day stray zombies start wandering up to the house. 7 is the default.",
+      "zh": "零散丧尸开始游荡到房子附近的天数。7 为游戏原本的数值。",
+      "text": "はぐれゾンビが家に近づき始める日です。デフォルトは7です。"
+    },
+    "GameRules.config.Zombies.StrayZombieCooldownHours": {
+      "en": "In-game hours after a stray zombie visit before the next one can come. 4 is the default.",
+      "zh": "一次零散丧尸来访后，到下一次可能来访之间的游戏内小时数。4 为游戏原本的数值。",
+      "text": "はぐれゾンビが来てから、次に来られるようになるまでのゲーム内の時間数です。デフォルトは4です。"
+    },
+    "GameRules.config.Zombies.StrayZombieMaxPerDay": {
+      "en": "The most stray zombie visits in one day. 3 is the default.",
+      "zh": "一天内零散丧尸来访的最多次数。3 为游戏原本的数值。",
+      "text": "はぐれゾンビが1日に来る最大回数です。デフォルトは3です。"
+    },
+    "GameRules.config.Zombies.StrayZombieMaxAlive": {
+      "en": "The most stray zombies around the house at once. No more come until some are killed. 3 is the default.",
+      "zh": "房子附近同时存在的零散丧尸最多数量。在击杀一些之前不会再来。3 为游戏原本的数值。",
+      "text": "家の周りに同時にいられるはぐれゾンビの最大数です。何体か倒すまで、それ以上は来ません。デフォルトは3です。"
+    },
+    "GameRules.config.Zombies.StrayZombieLeaderChance": {
+      "en": "How likely a stray zombie visit is to be led by a crawler, times the normal chance (30% from about day 15 on). 0 means never. 1 is the default.",
+      "zh": "零散丧尸来访时由「爬行者丧尸」带领的几率，为游戏原本的倍数（大约第 15 天起为 30%）。0 为永不出现。1 为游戏原本的数值。",
+      "text": "はぐれゾンビが来る時に、這いずりゾンビが率いている確率です。通常の確率（15日目ごろから30%）に対する倍率です。0なら率いることはありません。デフォルトは1です。"
+    },
+    "GameRules.config.Zombies.StrayZombieLoot": {
+      "en": "How much a killed stray zombie drops. Normally it drops one item. 2 drops two, and 1.5 drops one or two. 0 drops nothing. 1 is the default.",
+      "zh": "击杀零散丧尸掉落的物品，为游戏原本一件的倍数：2 为两件，1.5 为一件或两件。0 为不掉落。1 为游戏原本的数值。",
+      "text": "倒したはぐれゾンビが落とすアイテムの量です。通常は1個落とします。2なら2個、1.5なら1個か2個落とします。0なら何も落としません。デフォルトは1です。"
+    }
+  }
+}

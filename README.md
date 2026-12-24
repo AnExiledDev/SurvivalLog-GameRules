@@ -57,7 +57,7 @@ The first time it starts, Game Rules copies your heat sharing settings from Whol
 
 ## Requirements
 
-- Survival Log 1.2.24402. It is built for this version, and a game update can break it until the mod is updated.
+- Survival Log 1.2.24806. It is built for this version, and a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.25.0 or newer. Game Rules does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart, and it lets each world keep its own rules.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
@@ -76,7 +76,7 @@ Delete `GameRules.dll` from the `BepInEx\plugins` folder. For a clean slate, als
 
 ## Configuration
 
-Settings live in `BepInEx\config\com.dev.survivallog.gamerules.cfg`, which is made the first time the game starts with the mod. Change them in game on the Mod Manager's Mods screen, or edit the file while the game is closed. A setting you change on the Mods screen works right away, except `NoRestartLimit`, `StartWithAllAreasOpen` and the `Weather` settings, which work from the next game start. Each setting in the cfg file is explained in English and Simplified Chinese. See [CONFIG.md](CONFIG.md) for every setting. Each world can keep its own value for every setting that works right away. Pick them for a new world in Customizable Difficulty, or change them for the world you are playing on the Mods screen.
+Settings live in `BepInEx\config\com.dev.survivallog.gamerules.cfg`, which is made the first time the game starts with the mod. Change them in game on the Mod Manager's Mods screen, or edit the file while the game is closed. A setting you change on the Mods screen works right away, except `NoRestartLimit`, `StartWithAllAreasOpen` and the `Weather` settings, which work from the next game start. Each setting in the cfg file is explained in English and Simplified Chinese. On Mod Manager's Mods screen, the settings show in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. See [CONFIG.md](CONFIG.md) for every setting. Each world can keep its own value for every setting that works right away. Pick them for a new world in Customizable Difficulty, or change them for the world you are playing on the Mods screen.
 
 ## Troubleshooting
 
