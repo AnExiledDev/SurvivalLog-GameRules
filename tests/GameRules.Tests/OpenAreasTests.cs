@@ -11,6 +11,7 @@ public sealed class OpenAreasTests
     private const int WarehouseManager = 3;
     private const int Veteran = 4;
     private const int Cat = 5;
+    private const int Lighthouse = 101;
     private const int FindSecondFloorKey = 30028;
     private const int RepairTheStairs = 51502;
     private const int ClearTheCellar = 40420;
@@ -42,6 +43,17 @@ public sealed class OpenAreasTests
             new[] { OpenAreas.SecondFloor, OpenAreas.ColdStorage, OpenAreas.RightHut, OpenAreas.LeftHut, OpenAreas.Garage },
             change.Add);
         Assert.Empty(change.Remove);
+    }
+
+    [Theory]
+    [InlineData(Student, WarehouseManager, WarehouseManager)]
+    [InlineData(WarehouseManager, WageSlave, WageSlave)]
+    [InlineData(Veteran, Veteran, Veteran)]
+    [InlineData(Student, Lighthouse, Student)]
+    [InlineData(Cat, Cat, Cat)]
+    public void The_areas_are_those_of_the_house_the_survivor_lives_in(int survivor, int home, int house)
+    {
+        Assert.Equal(house, OpenAreas.HouseOf(survivor, home));
     }
 
     [Fact]

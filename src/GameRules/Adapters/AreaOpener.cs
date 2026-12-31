@@ -136,7 +136,11 @@ internal sealed class AreaOpener
         var clock = world._GameTimeManager;
         var events = world._DynamicEventManager;
 
-        return tags == null || clock == null || events == null ? null : (world, tags, events, save.PlayerSelectId, clock.WorldStateType == WorldStateType.PreDisaster);
+        if (tags == null || clock == null || events == null) return null;
+
+        var role = OpenAreas.HouseOf(save.PlayerSelectId, ChallengeHomeRules.GetCurrentHomeId());
+
+        return (world, tags, events, role, clock.WorldStateType == WorldStateType.PreDisaster);
     }
 
     private static Il2CppSystem.Collections.Generic.List<string> ToGameList(System.Collections.Generic.IEnumerable<string> tags)

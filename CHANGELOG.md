@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1
+
+- Opening locked areas now goes by the house you live in, so it works when another mod puts a survivor in someone else's home.
+
 ## 0.10.0
 
 - New setting BookGains under Stats: books that raise a maximum stat for good, like the Mystery Novel, can raise it by up to 10 times as much. It is at 1 until you change it, which is the normal amount.

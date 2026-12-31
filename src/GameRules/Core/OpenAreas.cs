@@ -78,6 +78,12 @@ public static class OpenAreas
     };
 
     /// <summary>
+    /// Whose house the run is in. A mod can let a survivor live in another survivor's home, and the locked areas belong
+    /// to the house. The lighthouse (home 101) is nobody's, so there it stays the survivor.
+    /// </summary>
+    public static int HouseOf(int survivor, int home) => home is >= WageSlave and <= Veteran ? home : survivor;
+
+    /// <summary>
     /// What to change for this role. Nothing before the disaster; after it only missing tags are added and only present
     /// blockers removed, so an open run changes nothing.
     /// </summary>
