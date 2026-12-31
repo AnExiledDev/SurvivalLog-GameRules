@@ -4,6 +4,7 @@
 
 - New setting BookGains under Stats: books that raise a maximum stat for good, like the Mystery Novel, can raise it by up to 10 times as much. It is at 1 until you change it, which is the normal amount.
 - New settings ExtraMaxStamina, ExtraMaxFitness and ExtraMaxLife under Stats: raise or lower your maximum stamina, fitness and life. They start at 0, so nothing changes until you set them.
+- The settings are now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
 - Made for Survival Log 1.3.26018.
 
 ## 0.9.8

@@ -1,0 +1,414 @@
+{
+  "format": 1,
+  "language": "es-ES",
+  "name": "Español",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "GameRules.about.Name": {
+      "en": "Game Rules",
+      "zh": "游戏规则",
+      "text": "Game Rules"
+    },
+    "GameRules.about.Description": {
+      "en": "Change some of the game's rules: restarts, mold, food spoilage, skill XP, stamina, stimulants, maximum satiety and morale, night visitors, locked areas, the weather and heat sharing.",
+      "zh": "修改游戏的一些规则：重生次数、霉菌、食物腐败、熟练度、精力、兴奋剂、饱腹和心态上限、夜间访客、锁住的区域、天气和热量共享。",
+      "text": "Cambia algunas reglas del juego: los reinicios, el moho, el deterioro de la comida, la experiencia de las habilidades, la energía, los estimulantes, la saciedad y la moral máximas, las visitas nocturnas, las zonas bloqueadas, el clima y el reparto del calor."
+    },
+    "GameRules.config.Areas.StartWithAllAreasOpen": {
+      "en": "Every area you would open with a key or a repair is open as soon as the disaster hits: the second floor and basement for the Wage Slave, the Student and the Veteran, and the second floor, cold storage, garage and both side rooms for the Warehouse Manager. You can walk there and build there right away, and the story events that would open them are skipped, along with their rewards. The Veteran's basement door inside the house opens too, so he doesn't need the Basement Key. Before the disaster they stay locked. It also works on a save that is already past the disaster. Takes effect at the next game start.",
+      "zh": "所有原本需要钥匙或修理才能打开的区域在灾难发生时立即打开：打工仔、大学生和退伍军人的二楼和地下室，以及仓库管理员的二楼、冷库、车库和两侧的小屋。可以直接走过去并在那里建造，原本用来打开这些区域的剧情事件及其奖励会被跳过。退伍军人屋里通往地下室的门也会打开，不需要「地下室钥匙」。灾难前这些区域仍然锁着。对已经过了灾难的存档同样生效。下次启动游戏时生效。",
+      "text": "Todas las zonas que abrirías con una llave o una reparación están abiertas en cuanto llega el desastre: la planta alta y el sótano para el Oficinista, la Universitaria y el Veterano, y la planta alta, la cámara frigorífica, el garaje y las dos salas laterales para el Encargado del almacén. Puedes entrar y construir en ellas desde el principio, y los eventos de historia que las abrirían se omiten, junto con sus recompensas. La puerta del sótano del Veterano dentro de la casa también se abre, así que no necesita la Llave del sótano. Antes del desastre siguen cerradas. También funciona en una partida que ya ha pasado el desastre. Se aplica la próxima vez que inicies el juego."
+    },
+    "GameRules.config.Climate.IndoorAndSunroom": {
+      "en": "Running AC units, heaters and stoves in the Indoor zone or the Sunroom warm both. Off leaves each one warming only its own zone.",
+      "zh": "室内或阳光房中运行的空调、电暖器和暖炉会同时温暖这两处。关闭后各自只温暖所在的区域，与游戏原本相同。",
+      "text": "Los aires acondicionados, calefactores y estufas encendidos en la zona interior o en el solárium calientan ambos. Desactivado: cada uno calienta solo su propia zona."
+    },
+    "GameRules.config.Climate.Terrace": {
+      "en": "The Terrace shares heat with the Indoor zone. Normally the Terrace gets no heat from devices at all. With this on, it gets the device heat of every zone sharing with Indoor, and devices on the Terrace warm those zones too.",
+      "zh": "露台加入室内的共享范围。游戏本身不给露台任何设备热量。开启后露台获得整个共享范围的设备热量，露台上的设备也会温暖共享范围。",
+      "text": "La terraza comparte calor con la zona interior. Normalmente la terraza no recibe ningún calor de los aparatos. Con esto activado, recibe el calor de los aparatos de todas las zonas que comparten con la zona interior, y los aparatos de la terraza también calientan esas zonas."
+    },
+    "GameRules.config.Climate.Basement": {
+      "en": "The Basement shares heat with the Indoor zone: its devices warm the zones sharing with Indoor, and their devices warm the Basement. Off leaves the Basement with its own heat.",
+      "zh": "地下室加入室内的共享范围：地下室的设备温暖共享范围，共享范围的设备也温暖地下室。关闭后地下室保持自己的热量，与游戏原本相同。",
+      "text": "El sótano comparte calor con la zona interior: sus aparatos calientan las zonas que comparten con la zona interior, y los aparatos de ellas calientan el sótano. Desactivado: el sótano se queda solo con su propio calor."
+    },
+    "GameRules.config.Cold.ColdWaveStrength": {
+      "en": "How cold cold waves, frosty clear days and cold rain are, times the normal cold, rounded to whole steps. 0 makes them no colder than a mild day, and 2 is twice as cold. It changes how cold you feel, how plants grow and whether supported strangers count the day as cold. The weather and the forecast don't change. 1 is the default.",
+      "zh": "「寒潮」、霜晴、寒晴、凛晴和寒雨的寒冷程度，为游戏原本的倍数，取整到游戏的等级：0 为与温和的日子一样，2 为两倍寒冷。影响你感受到的寒冷、植物生长，以及你支援的陌生人是否算作寒冷天。天气和天气预报与游戏原本相同。1 为游戏原本的数值。",
+      "text": "Cuánto frío hace en las olas de frío, los días soleados con heladas y la lluvia fría, multiplicado por el frío normal y redondeado a niveles enteros. Con 0 no son más fríos que un día templado, y 2 es el doble de frío. Cambia el frío que sientes, cómo crecen las plantas y si los desconocidos a los que ayudas cuentan el día como frío. El clima y el pronóstico no cambian. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Cold.ColdResistBonus": {
+      "en": "Extra levels of Personal Cold Resistance for your character, added to any from talents: each level makes the cold feel one step milder. 0 is the default.",
+      "zh": "角色额外获得的「个人抗寒」等级，与天赋给予的相加：每一级让寒冷的感受减轻一档。0 为游戏原本的数值。",
+      "text": "Niveles extra de Resistencia personal al frío para tu personaje, sumados a los que den los talentos: cada nivel hace que el frío se sienta un grado más suave. 0 es el valor predeterminado."
+    },
+    "GameRules.config.Commissions.CommissionChance": {
+      "en": "How likely a new commission is to arrive each day, times the normal chance. 0.5 is half as often, and 1.4 is close to every day. 1 is the default.",
+      "zh": "每天收到新委托的几率，为游戏原本的倍数。0.5 为一半，1.4 接近每天都有。1 为游戏原本的数值。",
+      "text": "La probabilidad de que llegue un encargo nuevo cada día, multiplicada por la probabilidad normal. 0.5 es la mitad de a menudo, y 1.4 es casi todos los días. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Commissions.AidPlatformChance": {
+      "en": "How likely a new request is to appear on the Aid Platform each day, times the normal chance. 0.5 is half as often, and 1.4 is close to every day. 1 is the default.",
+      "zh": "「救助平台」每天出现新求助的几率，为游戏原本的倍数。0.5 为一半，1.4 接近每天都有。1 为游戏原本的数值。",
+      "text": "La probabilidad de que aparezca una petición nueva en la Plataforma de ayuda cada día, multiplicada por la probabilidad normal. 0.5 es la mitad de a menudo, y 1.4 es casi todos los días. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Companions.NeverDie": {
+      "en": "The neighbour and your companion never die. When one of them would die, she stays at her weakest instead and can still be rescued.",
+      "zh": "邻居和同行者不会死亡。游戏原本会让她死去时，她会停留在最虚弱的状态，仍然可以被救助。",
+      "text": "La vecina y tu compañera nunca mueren. Cuando una de ellas fuera a morir, se queda en su estado más débil y aún se la puede rescatar."
+    },
+    "GameRules.config.Companions.RescueDeadline": {
+      "en": "The day after the disaster on which the neighbour and your companion die if you have not started helping them. 21 is the default.",
+      "zh": "灾难后的第几天，如果还没开始帮助邻居和同行者，她们就会死去。21 为游戏原本的数值。",
+      "text": "El día después del desastre en que mueren la vecina y tu compañera si no has empezado a ayudarlas. 21 es el valor predeterminado."
+    },
+    "GameRules.config.Companions.DeclineTime": {
+      "en": "How long the neighbour and your companion take to drop one condition level when you send nothing, times the normal time (48 game hours): 2 is twice as slow. 1 is the default.",
+      "zh": "不送物资时，邻居和同行者的状况下降一级所需的时间，为游戏原本的倍数（48 游戏小时）：2 为下降慢一倍。1 为游戏原本的数值。",
+      "text": "Cuánto tardan la vecina y tu compañera en bajar un nivel de estado cuando no envías nada, multiplicado por el tiempo normal (48 horas de juego): 2 es el doble de lento. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Companions.BasketReturnTime": {
+      "en": "How long the basket takes to come back after you send it, times the normal time (16 to 18 game hours, less when she is weak): 0.5 is twice as fast. 1 is the default.",
+      "zh": "送出后「篮子」回来所需的时间，为游戏原本的倍数（16 到 18 游戏小时，虚弱时更短）：0.5 为快一倍。1 为游戏原本的数值。",
+      "text": "Cuánto tarda en volver la cesta después de enviarla, multiplicado por el tiempo normal (de 16 a 18 horas de juego, menos cuando ella está débil): 0.5 es el doble de rápido. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Companions.CrisisChance": {
+      "en": "How likely the neighbour is to ask for help with a crisis after two days without a basket, times the normal chance (25%). 0 means never. 1 is the default.",
+      "zh": "两天没有收到「篮子」后，邻居遇到「危机」向你求助的几率，为游戏原本的倍数（25%）。0 为永不发生。1 为游戏原本的数值。",
+      "text": "La probabilidad de que la vecina pida ayuda con una crisis tras dos días sin cesta, multiplicada por la probabilidad normal (25%). 0 significa nunca. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Companions.DislikePenalty": {
+      "en": "Affinity the neighbour and your companion lose when you send food they dislike. 0 means none. 1 is the default.",
+      "zh": "送去邻居和同行者不喜欢的食物时失去的好感度。0 为不减少。1 为游戏原本的数值。",
+      "text": "La afinidad que pierden la vecina y tu compañera cuando envías comida que no les gusta. 0 significa ninguna. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Companions.StruggleCount": {
+      "en": "How many times the neighbour and your companion can pull through when near death, if you send enough food in time. 0 means none. 3 is the default.",
+      "zh": "邻居和同行者濒死时，如果你及时送去足够的食物，她们能挺过来的次数。0 为没有。3 为游戏原本的数值。",
+      "text": "Cuántas veces pueden salir adelante la vecina y tu compañera cuando están al borde de la muerte, si envías suficiente comida a tiempo. 0 significa ninguna. 3 es el valor predeterminado."
+    },
+    "GameRules.config.Companions.ReturnGifts": {
+      "en": "How many gifts the neighbour sends back in the basket, times the normal count (one gift per 10 value you send): 2 is about twice as many. 1 is the default.",
+      "zh": "邻居放在「篮子」里回赠的礼物数量，为游戏原本的倍数（你送出的每 10 点价值回赠一件）：2 为大约两倍。1 为游戏原本的数值。",
+      "text": "Cuántos regalos devuelve la vecina en la cesta, multiplicado por la cantidad normal (un regalo por cada 10 de valor que envías): 2 es más o menos el doble. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Crafting.FullCraftingXp": {
+      "en": "Recipes below your crafting level still give full proficiency. With it off, recipes one to four levels below yours give less, like they normally do.",
+      "zh": "低于你生产等级的配方仍然给予全部「熟练度」。关闭后，比你低一到四级的配方给予的熟练度会减少，与游戏原本相同。",
+      "text": "Las recetas por debajo de tu nivel de fabricación siguen dando todo el dominio. Si está desactivado, las recetas de uno a cuatro niveles por debajo del tuyo dan menos, como siempre."
+    },
+    "GameRules.config.Food.RawFoodSickChance": {
+      "en": "How likely raw food is to make you sick with Diarrhea and the like, times the normal chance. 0 means raw food never makes you sick. 1 is the default.",
+      "zh": "生吃食物后生病（「腹泻」等）的几率，为游戏原本的倍数。0 为永不生病。1 为游戏原本的数值。",
+      "text": "La probabilidad de que la comida cruda te enferme con Diarrea y similares, multiplicada por la probabilidad normal. 0 significa que la comida cruda nunca te enferma. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Food.NoFoodFatigue": {
+      "en": "Eating the same food again and again never causes Appetite Loss, and Appetite Loss you already have clears within moments. Off leaves the game as it is.",
+      "zh": "反复吃同一种食物不会再导致「厌食」，已有的厌食也会很快消除。关闭后与游戏原本相同。",
+      "text": "Comer lo mismo una y otra vez nunca causa Pérdida de apetito, y la Pérdida de apetito que ya tengas desaparece en unos momentos. Desactivado: deja el juego como está."
+    },
+    "GameRules.config.Food.FoodFatigueLength": {
+      "en": "How long Appetite Loss lasts and how much each repeat meal adds to it, times the normal time: 0.5 is half as long. 1 is the default.",
+      "zh": "「厌食」持续的时间以及每次重复进食增加的时间，为游戏原本的倍数：0.5 为一半。1 为游戏原本的数值。",
+      "text": "Cuánto dura la Pérdida de apetito y cuánto le suma cada comida repetida, multiplicado por el tiempo normal: 0.5 es la mitad. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Food.FoodFatiguePenalty": {
+      "en": "How much Appetite Loss cuts what food gives you, times the normal cut. Normally food gives half while you have Appetite Loss. 0 means no cut, and 2 means the food gives nothing. 1 is the default.",
+      "zh": "「厌食」时食物效果减少的程度，为游戏原本的倍数（游戏原本减半）：0 为不减少，2 为食物没有任何效果。1 为游戏原本的数值。",
+      "text": "Cuánto reduce la Pérdida de apetito lo que te da la comida, multiplicado por la reducción normal. Normalmente la comida da la mitad mientras tienes Pérdida de apetito. 0 significa sin reducción, y 2 significa que la comida no da nada. 1 es el valor predeterminado."
+    },
+    "GameRules.config.House.NoStormLeaks": {
+      "en": "Heavy rain never leaks in through the windows (the Heavy Rain event never comes). Off leaves the game as it is.",
+      "zh": "暴雨不会再从窗缝渗入（「暴雨侵袭」事件不会出现），不需要处理漏雨。关闭后与游戏原本相同。",
+      "text": "La lluvia fuerte nunca se filtra por las ventanas (el evento Lluvia torrencial nunca llega). Desactivado: deja el juego como está."
+    },
+    "GameRules.config.Mold.StopMoldSpread": {
+      "en": "Mold no longer spreads to the food next to it. Mold that is already there still clears as usual.",
+      "zh": "霉菌不再蔓延到旁边的食物。已有的霉菌仍会照常消退。",
+      "text": "El moho ya no se extiende a la comida de al lado. El moho que ya está ahí se quita como siempre."
+    },
+    "GameRules.config.Mold.MoldSprayRadius": {
+      "en": "How many cells around the sprayed cell the Disinfectant Spray also cleans. 0 cleans only the cell you spray. 1 is the default.",
+      "zh": "「消毒喷雾」除了喷洒的格子外，还能清理周围多少格。0 为只清理喷洒的格子。1 为游戏原本的数值。",
+      "text": "Cuántas casillas alrededor de la casilla rociada limpia también el Desinfectante en aerosol. 0 limpia solo la casilla que rocías. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Mold.MoldSprayCost": {
+      "en": "How many uses of the Disinfectant Spray it takes to clean one moldy item. 1 is the default and the lowest you can set.",
+      "zh": "清理一件发霉物品需要消耗「消毒喷雾」的次数。1 为游戏原本的数值，也是最低值。",
+      "text": "Cuántos usos del Desinfectante en aerosol hacen falta para limpiar un objeto con moho. 1 es el valor predeterminado y el más bajo que puedes poner."
+    },
+    "GameRules.config.Mold.MoldyFoodSpoilSpeed": {
+      "en": "How fast moldy food spoils, times the normal speed. Moldy food normally spoils much faster than fresh food, and 0.2 brings it close to the speed of fresh food. 1 is the default.",
+      "zh": "发霉食物的腐坏速度，为游戏原本的倍数。发霉食物本来就比新鲜食物腐坏得快得多，0.2 约等于新鲜食物的速度。1 为游戏原本的数值。",
+      "text": "Lo rápido que se pudre la comida con moho, multiplicado por la velocidad normal. La comida con moho se pudre normalmente mucho más rápido que la fresca, y 0.2 la acerca a la velocidad de la comida fresca. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Mold.MoldSpreadInterval": {
+      "en": "The time between mold spreads, times the normal time: 2 spreads half as often, 0.5 twice as often. 1 is the default.",
+      "zh": "「霉菌」两次扩散之间的时间，为游戏原本的倍数：2 为扩散频率减半，0.5 为两倍频率。1 为游戏原本的数值。",
+      "text": "El tiempo entre una propagación del moho y la siguiente, multiplicado por el tiempo normal: con 2 se extiende la mitad de a menudo, con 0.5 el doble. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Mold.MoldSpreadItems": {
+      "en": "The most items mold spreads to each time it spreads. The game adds more when mold is severe. 2 is the default.",
+      "zh": "「霉菌」每次扩散最多感染的物品数量。霉菌严重时游戏会再增加。2 为游戏原本的数值。",
+      "text": "El máximo de objetos a los que se extiende el moho cada vez. El juego añade más cuando el moho es grave. 2 es el valor predeterminado."
+    },
+    "GameRules.config.Mold.MoldSeedsDay1": {
+      "en": "How many items turn moldy when mold first appears. The game adds more when mold is severe. 3 is the default.",
+      "zh": "「霉菌」刚出现时发霉的物品数量。霉菌严重时游戏会再增加。3 为游戏原本的数值。",
+      "text": "Cuántos objetos se enmohecen cuando aparece el moho por primera vez. El juego añade más cuando el moho es grave. 3 es el valor predeterminado."
+    },
+    "GameRules.config.Morale.MoraleGains": {
+      "en": "Morale from finishing a song on the music player and from a perfect harvest, times the normal amount. 0 gives none. 1 is the default.",
+      "zh": "听完一首歌和完美收获带来的「心态」，为游戏原本的倍数。0 为不增加。1 为游戏原本的数值。",
+      "text": "La moral por terminar una canción en el reproductor de música y por una cosecha perfecta, multiplicada por la cantidad normal. 0 no da nada. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Morale.VaseMoraleCap": {
+      "en": "The limit on morale from vases, times the normal limit: 2 lets twice as many vases count. 1 is the default.",
+      "zh": "花瓶带来的「心态」上限，为游戏原本的倍数：2 为可以计入两倍数量的花瓶。1 为游戏原本的数值。",
+      "text": "El límite de moral de los floreros, multiplicado por el límite normal: con 2 cuentan el doble de floreros. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Rats.RatVisitChance": {
+      "en": "How likely a rat is to visit each day, times the normal chance, including the extra chance from stored food and its cap. 0 means rats never visit. 1 is the default. During a Rat Infestation the game still sends rats to every food store.",
+      "zh": "每天老鼠来访的几率，为游戏原本的倍数，储存食物带来的额外几率及其上限也一同调整。0 为老鼠永不来访。1 为游戏原本的数值。「鼠患」期间游戏仍会让老鼠光顾每一处存放食物的地方。",
+      "text": "La probabilidad de que venga una rata cada día, multiplicada por la probabilidad normal, incluida la probabilidad extra por la comida almacenada y su límite. 0 significa que nunca vienen ratas. 1 es el valor predeterminado. Durante una Plaga de ratas, el juego sigue enviando ratas a todos los sitios donde guardas comida."
+    },
+    "GameRules.config.Rats.RatEscapeTime": {
+      "en": "How long a visiting rat stays before it escapes, times the normal time: 2 gives you twice as long to catch it. 1 is the default.",
+      "zh": "来访的老鼠逃走前停留的时间，为游戏原本的倍数：2 为有两倍的时间抓住它。1 为游戏原本的数值。",
+      "text": "Cuánto tiempo se queda una rata antes de escapar, multiplicado por el tiempo normal: 2 te da el doble de tiempo para atraparla. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Reach.PickupReach": {
+      "en": "How far away you can pick up dropped items, times the normal distance: 2 is twice as far. 1 is the default.",
+      "zh": "拾取掉落物的距离，为游戏原本的倍数：2 为两倍远。1 为游戏原本的数值。",
+      "text": "Desde qué distancia puedes recoger objetos del suelo, multiplicada por la distancia normal: 2 es el doble de lejos. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Restarts.NoRestartLimit": {
+      "en": "Restarts never run out. However many you use, you always have the full number left. Off keeps the normal limit. Takes effect at the next game start.",
+      "zh": "重生次数不会用完：无论用了多少次，始终保留游戏原本的全部次数。关闭后使用游戏原本的次数上限。下次启动游戏时生效。",
+      "text": "Los reinicios nunca se acaban. Por muchos que uses, siempre te queda el número completo. Desactivado: mantiene el límite normal. Se aplica la próxima vez que inicies el juego."
+    },
+    "GameRules.config.Sickness.NoPlague": {
+      "en": "The Outbreak crisis never comes: no Feeling Unwell, no outbreak and no worsening. If one has already started in your save, it gets no worse and ends like it normally would. Off leaves the game as it is.",
+      "zh": "「疫病」危机不会到来：不会出现「身体不舒服」、疫病发作和「疫病加重」。如果存档中疫病已经开始，它不会再加重，并照常在「疫病消退」时结束。关闭后与游戏原本相同。",
+      "text": "La crisis Epidemia nunca llega: sin Malestar, sin epidemia y sin agravamiento. Si ya ha empezado una en tu partida, no empeora y termina como lo haría normalmente. Desactivado: deja el juego como está."
+    },
+    "GameRules.config.Sickness.NoPlagueWorsening": {
+      "en": "The Outbreak crisis still comes but never reaches Disease Worsens, even if rats are left alone. Off leaves the game as it is.",
+      "zh": "「疫病」危机仍会到来，但即使放任老鼠不管，也不会出现「疫病加重」。关闭后与游戏原本相同。",
+      "text": "La crisis Epidemia sigue llegando, pero nunca alcanza «La epidemia se agrava», aunque no te ocupes de las ratas. Desactivado: deja el juego como está."
+    },
+    "GameRules.config.Sickness.WindChillChance": {
+      "en": "How likely you are to catch Wind Chill in a cold wave without heating, times the normal chance. 0 means never. 1 is the default. Wind Chill you already have runs its course.",
+      "zh": "寒潮中没有取暖时患上「风寒」的几率，为游戏原本的倍数。0 为永不患上。1 为游戏原本的数值。已经患上的风寒照常持续到结束。",
+      "text": "La probabilidad de que tengas un Resfriado en una ola de frío sin calefacción, multiplicada por la probabilidad normal. 0 significa nunca. 1 es el valor predeterminado. Un Resfriado que ya tengas sigue su curso."
+    },
+    "GameRules.config.Sickness.FeverChance": {
+      "en": "How likely you are to get a High Temperature in a cold wave without heating, times the normal chance. 0 means never. 1 is the default. A High Temperature you already have runs its course.",
+      "zh": "寒潮中没有取暖时「发烧」的几率，为游戏原本的倍数。0 为永不发烧。1 为游戏原本的数值。已经发烧的照常持续到结束。",
+      "text": "La probabilidad de que tengas Fiebre alta en una ola de frío sin calefacción, multiplicada por la probabilidad normal. 0 significa nunca. 1 es el valor predeterminado. Una Fiebre alta que ya tengas sigue su curso."
+    },
+    "GameRules.config.Skills.SkillXp": {
+      "en": "How much proficiency every skill gains, times the normal amount. 2 levels your skills twice as fast and 0.5 half as fast. 0 means skills gain nothing. You can use it together with FullCraftingXp. 1 is the default.",
+      "zh": "所有技能获得的「熟练度」，为游戏原本的倍数。2 为升级速度翻倍，0.5 为速度减半。0 为技能不再获得熟练度。可以与 FullCraftingXp 一起使用。1 为游戏原本的数值。",
+      "text": "Cuánto dominio gana cada habilidad, multiplicado por la cantidad normal. Con 2 tus habilidades suben de nivel el doble de rápido, y con 0.5 a la mitad de velocidad. 0 significa que las habilidades no ganan nada. Puedes usarlo junto con FullCraftingXp. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Spoilage.SpoilageSpeed": {
+      "en": "How fast food spoils, times the normal speed: 0.5 is half as fast, 2 is twice as fast. 1 is the default. Fridges that keep food slower than the room keep their own speed. Food already lying somewhere picks up a new speed the next time it is moved or stored.",
+      "zh": "食物腐败的速度，为游戏原本速度的倍数：0.5 为一半速度，2 为两倍速度。1 为游戏原本的数值。比房间保鲜更好的冰箱保持自己的速度。已经放好的食物在下次移动或存放时才会换成新的速度。",
+      "text": "Lo rápido que se pudre la comida, multiplicado por la velocidad normal: 0.5 es la mitad de rápido, 2 es el doble de rápido. 1 es el valor predeterminado. Los frigoríficos que conservan la comida mejor que la habitación mantienen su propia velocidad. La comida que ya está en algún sitio toma la nueva velocidad la próxima vez que se mueve o se guarda."
+    },
+    "GameRules.config.Stamina.ActionStaminaCost": {
+      "en": "How much stamina your actions cost, such as crafting, building, searching and working at furniture, times the normal cost. 0.5 is half the cost, and 0 means actions cost no stamina. Stamina you lose over time or from a buff doesn't change. 1 is the default.",
+      "zh": "制作、建造、搜索、使用家具等行动消耗的「精力」，为游戏原本的倍数。0.5 为消耗一半，0 为行动不消耗精力。随时间流逝或因状态失去的精力不受影响。1 为游戏原本的数值。",
+      "text": "Cuánta energía cuestan tus acciones, como fabricar, construir, registrar y trabajar en los muebles, multiplicada por el coste normal. 0.5 es la mitad del coste, y 0 significa que las acciones no cuestan energía. La energía que pierdes con el tiempo o por un efecto no cambia. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Stats.ExtraMaxSatiety": {
+      "en": "Points added to your maximum satiety. At 50 you can eat 50 more before you are full. A negative number lowers the maximum. 0 is the default.",
+      "zh": "「饱腹（上限）」增加的点数。设为 50 时，吃饱前可以多吃 50 点。负数为降低上限。0 为游戏原本的数值。",
+      "text": "Puntos que se suman a tu saciedad máxima. Con 50 puedes comer 50 más antes de llenarte. Un número negativo baja el máximo. 0 es el valor predeterminado."
+    },
+    "GameRules.config.Stats.ExtraMaxMorale": {
+      "en": "Points added to your maximum morale. A negative number lowers the maximum. 0 is the default.",
+      "zh": "「心态（上限）」增加的点数。负数为降低上限。0 为游戏原本的数值。",
+      "text": "Puntos que se suman a tu moral máxima. Un número negativo baja el máximo. 0 es el valor predeterminado."
+    },
+    "GameRules.config.Stats.ExtraMaxStamina": {
+      "en": "Points added to your maximum stamina. A negative number lowers the maximum. 0 is the default.",
+      "zh": "「精力（上限）」增加的点数。负数为降低上限。0 为游戏原本的数值。",
+      "text": "Puntos que se suman a tu resistencia máxima. Un número negativo baja el máximo. El valor predeterminado es 0."
+    },
+    "GameRules.config.Stats.ExtraMaxFitness": {
+      "en": "Points added to your maximum fitness. A negative number lowers the maximum. 0 is the default.",
+      "zh": "「健康（上限）」增加的点数。负数为降低上限。0 为游戏原本的数值。",
+      "text": "Puntos que se suman a tu salud máxima. Un número negativo baja el máximo. El valor predeterminado es 0."
+    },
+    "GameRules.config.Stats.ExtraMaxLife": {
+      "en": "Points added to your maximum life. A negative number lowers the maximum. 0 is the default.",
+      "zh": "「生命（上限）」增加的点数。负数为降低上限。0 为游戏原本的数值。",
+      "text": "Puntos que se suman a tu vida máxima. Un número negativo baja el máximo. El valor predeterminado es 0."
+    },
+    "GameRules.config.Stats.BookGains": {
+      "en": "How much a book raises a maximum stat, times the normal amount. This is for books that raise one for good, like the Mystery Novel. At 3 you get three times as much from each read. What you gain stays, even if you turn this back down. 1 is the default.",
+      "zh": "读书提高属性上限的数值，为游戏原本的倍数。只影响能永久提高上限的书，比如「推理小说」。3 为每次读完提高三倍。已经提高的上限会保留，之后调低也不会减少。1 为游戏原本的数值。",
+      "text": "Cuánto sube un libro una estadística máxima, multiplicando la cantidad normal. Vale para los libros que suben un máximo para siempre, como la novela de misterio. Con 3, cada lectura da el triple. Lo que ganas se queda, aunque luego bajes este valor. El valor predeterminado es 1."
+    },
+    "GameRules.config.Stimulants.StimulantStrength": {
+      "en": "How much stamina coffee, Sports Drink, Adrenaline and Stimulants give, times the normal amount. Lattes, cappuccinos and cocktails made with coffee count as coffee. This also covers the stamina Sports Drink and Stimulants keep giving over the next hours. 2 is twice as much, and 0 gives no stamina. 1 is the default.",
+      "zh": "「咖啡」、「能量饮料」、「肾上腺激素」和「兴奋剂」恢复的「精力」，为游戏原本的倍数。拿铁、卡布奇诺和用咖啡调的鸡尾酒也算咖啡。能量饮料和兴奋剂在之后几小时内持续恢复的精力也一起调整。2 为两倍，0 为不恢复精力。1 为游戏原本的数值。",
+      "text": "Cuánta energía dan el café, la Bebida energética, la Adrenalina y el Estimulante, multiplicada por la cantidad normal. Los cafés con leche, los capuchinos y los cócteles con café cuentan como café. Esto incluye también la energía que la Bebida energética y el Estimulante siguen dando durante las horas siguientes. 2 es el doble, y 0 no da energía. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Stimulants.StimulantDailyLimit": {
+      "en": "How many times a day you can use each kind of coffee, Sports Drink, Adrenaline and Stimulants. Lattes, cappuccinos and cocktails made with coffee count as coffee. Each kind has its own count, so Coffee (Good) and Coffee (Perfect) are counted separately. The count starts over every day. 0 means no limit, which is the default.",
+      "zh": "每种「咖啡」、「能量饮料」、「肾上腺激素」和「兴奋剂」每天可以使用的次数。拿铁、卡布奇诺和用咖啡调的鸡尾酒也算咖啡。每种分开计数，比如不同品质的咖啡各算各的。每天重新计数。0 为不限次数，与游戏原本相同。",
+      "text": "Cuántas veces al día puedes usar cada tipo de café, la Bebida energética, la Adrenalina y el Estimulante. Los cafés con leche, los capuchinos y los cócteles con café cuentan como café. Cada tipo tiene su propia cuenta, así que Café (buena calidad) y Café (calidad perfecta) se cuentan por separado. La cuenta vuelve a empezar cada día. 0 significa sin límite, que es el valor predeterminado."
+    },
+    "GameRules.config.Strangers.TrustLoss": {
+      "en": "How much trust strangers you support lose each day when they go hungry or their letters go unanswered, times the normal loss. 0 means trust never drops. 1 is the default.",
+      "zh": "你支援的陌生人在挨饿或来信没有回复时每天失去的「信赖」，为游戏原本的倍数。0 为信赖永不下降。1 为游戏原本的数值。",
+      "text": "Cuánta confianza pierden al día los desconocidos a los que ayudas cuando pasan hambre o sus cartas quedan sin respuesta, multiplicada por la pérdida normal. 0 significa que la confianza nunca baja. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Strangers.MishapChance": {
+      "en": "How likely strangers you support are to suffer a mishap each day, times the normal chance. 0 means never. 1 is the default.",
+      "zh": "你支援的陌生人每天「遭灾」的几率，为游戏原本的倍数。0 为永不遭灾。1 为游戏原本的数值。",
+      "text": "La probabilidad de que los desconocidos a los que ayudas sufran un percance cada día, multiplicada por la probabilidad normal. 0 significa nunca. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Strangers.NoRatMishap": {
+      "en": "Strangers you support never suffer this mishap: rats get into their food. Off lets it happen like it normally does.",
+      "zh": "你支援的陌生人不会遭遇这种灾祸：老鼠偷吃食物。关闭后与游戏原本相同。",
+      "text": "Los desconocidos a los que ayudas nunca sufren este percance: las ratas llegan a su comida. Desactivado: puede ocurrir como siempre."
+    },
+    "GameRules.config.Strangers.NoFireMishap": {
+      "en": "Strangers you support never suffer this mishap: a fire burns their materials. Off lets it happen like it normally does.",
+      "zh": "你支援的陌生人不会遭遇这种灾祸：「失火」烧掉材料。关闭后与游戏原本相同。",
+      "text": "Los desconocidos a los que ayudas nunca sufren este percance: un incendio quema sus materiales. Desactivado: puede ocurrir como siempre."
+    },
+    "GameRules.config.Strangers.NoTheftMishap": {
+      "en": "Strangers you support never suffer this mishap: someone steals their materials. Off lets it happen like it normally does.",
+      "zh": "你支援的陌生人不会遭遇这种灾祸：材料被人偷走。关闭后与游戏原本相同。",
+      "text": "Los desconocidos a los que ayudas nunca sufren este percance: alguien roba sus materiales. Desactivado: puede ocurrir como siempre."
+    },
+    "GameRules.config.Strangers.NoFacilityMishap": {
+      "en": "Strangers you support never suffer this mishap: something in their shelter breaks. Off lets it happen like it normally does.",
+      "zh": "你支援的陌生人不会遭遇这种灾祸：住处的设施损坏。关闭后与游戏原本相同。",
+      "text": "Los desconocidos a los que ayudas nunca sufren este percance: algo de su refugio se rompe. Desactivado: puede ocurrir como siempre."
+    },
+    "GameRules.config.Strangers.NoPestMishap": {
+      "en": "Strangers you support never suffer this mishap: pests eat their seeds. Off lets it happen like it normally does.",
+      "zh": "你支援的陌生人不会遭遇这种灾祸：虫害吃掉种子。关闭后与游戏原本相同。",
+      "text": "Los desconocidos a los que ayudas nunca sufren este percance: las plagas se comen sus semillas. Desactivado: puede ocurrir como siempre."
+    },
+    "GameRules.config.Strangers.NoInjuryMishap": {
+      "en": "Strangers you support never suffer this mishap: they get hurt and use up medicine. Off lets it happen like it normally does.",
+      "zh": "你支援的陌生人不会遭遇这种灾祸：受伤并用掉药品。关闭后与游戏原本相同。",
+      "text": "Los desconocidos a los que ayudas nunca sufren este percance: se hacen daño y gastan medicinas. Desactivado: puede ocurrir como siempre."
+    },
+    "GameRules.config.Thoughts.ThoughtFrequency": {
+      "en": "How often your character thinks out loud and the guide chats, times the normal rate: 0.5 is half as often, 2 is twice as often. 1 is the default.",
+      "zh": "角色自言自语和引导随机闲聊的频率，为游戏原本的倍数：0.5 为一半，2 为两倍。1 为游戏原本的数值。",
+      "text": "Con qué frecuencia piensa tu personaje en voz alta y charla la guía, multiplicada por la frecuencia normal: 0.5 es la mitad de a menudo, 2 es el doble. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Visitors.NoDoorSmasher": {
+      "en": "The angry neighbour never comes pounding on your door at night (Midnight Door Pounding).",
+      "zh": "愤怒的邻居不会在深夜来砸门（「深夜砸门」）。",
+      "text": "El vecino furioso nunca viene a aporrear tu puerta por la noche (Golpes en la puerta de madrugada)."
+    },
+    "GameRules.config.Visitors.NoDebtCollector": {
+      "en": "The loan shark never comes to collect: no warning text, no Midnight Visitors, no revenge nights, so a loan never has to be paid back. Best turned on before the first visit.",
+      "zh": "放贷人不会上门催收：没有警告短信，没有「深夜来客」，也没有报复的夜晚。借来的钱不用还。最好在第一次上门前开启。",
+      "text": "El prestamista nunca viene a cobrar: sin mensaje de aviso, sin Visita nocturna y sin noches de venganza, así que nunca hay que devolver un préstamo. Es mejor activarlo antes de la primera visita."
+    },
+    "GameRules.config.Waves.NoAdaptiveWaves": {
+      "en": "Story zombie hordes always come at full strength. The game otherwise sends a weaker horde when your defenses are not ready for it. Off leaves the game as it is.",
+      "zh": "剧情「尸潮」总是以全部强度来袭。游戏原本会在你的防御还没准备好时派来较弱的尸潮。关闭后与游戏原本相同。",
+      "text": "Las hordas de zombis de la historia siempre llegan con toda su fuerza. Si no, el juego envía una horda más débil cuando tus defensas no están listas para ella. Desactivado: deja el juego como está."
+    },
+    "GameRules.config.Waves.WaveLoot": {
+      "en": "How much loot a zombie horde leaves for the zombies you kill, times the normal amount. 2 gives more kinds of item and more of each for the same kills, up to twice the normal limits. 1 is the default.",
+      "zh": "「尸潮」按击杀数量留下的「战利品」，为游戏原本的倍数：2 为同样的击杀获得更多种类和数量的物品，上限为游戏原本的两倍。1 为游戏原本的数值。",
+      "text": "Cuánto botín deja una horda de zombis por los zombis que matas, multiplicado por la cantidad normal. 2 da más tipos de objeto y más de cada uno por las mismas muertes, hasta el doble de los límites normales. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Weather.RandomWeather": {
+      "en": "Rolls new weather for the 100-day story from the chances below, instead of the usual fixed weather. Cold waves and story days with set weather don't change, and the difficulty still makes weather milder or harsher. Endless mode is not changed. Takes effect at the next game start, from the first hour you play, and the forecast shows the new weather.",
+      "zh": "按下方的概率为 100 天剧情重新生成天气，取代游戏固定的天气。寒潮和剧情固定天气的日子与游戏原本相同，难度仍会让天气变好或变差。无尽模式不受影响。下次启动游戏时生效，从进入游戏后的第一个小时起，天气预报也会随之改变。",
+      "text": "Sortea un clima nuevo para la historia de 100 días con las probabilidades de abajo, en lugar del clima fijo de siempre. Las olas de frío y los días de historia con clima fijo no cambian, y la dificultad sigue haciendo el clima más suave o más duro. El modo Sin fin no cambia. Se aplica la próxima vez que inicies el juego, desde la primera hora que juegues, y el pronóstico muestra el clima nuevo."
+    },
+    "GameRules.config.Weather.WeatherSeed": {
+      "en": "Any whole number. The same number always rolls the same weather, so a reload keeps it. Change it to get different weather. Takes effect at the next game start.",
+      "zh": "任意整数。相同的数字总是生成相同的天气，所以读档后保持不变。换一个数字即可得到不同的天气。下次启动游戏时生效。",
+      "text": "Cualquier número entero. El mismo número siempre da el mismo clima, así que se mantiene al volver a cargar. Cámbialo para tener otro clima. Se aplica la próxima vez que inicies el juego."
+    },
+    "GameRules.config.Weather.ClearChance": {
+      "en": "The chance of Clear with RandomWeather on. The chances are shares, so they don't have to add up to 100. 0 means never. Takes effect at the next game start.",
+      "zh": "开启 RandomWeather 后「晴天」的概率。各项概率按比例分配，加起来不必等于 100。0 表示从不出现。下次启动游戏时生效。",
+      "text": "La probabilidad de Soleado con RandomWeather activado. Las probabilidades son proporciones, así que no tienen que sumar 100. 0 significa nunca. Se aplica la próxima vez que inicies el juego."
+    },
+    "GameRules.config.Weather.CloudyChance": {
+      "en": "The chance of Cloudy with RandomWeather on. The chances are shares, so they don't have to add up to 100. 0 means never. Takes effect at the next game start.",
+      "zh": "开启 RandomWeather 后「阴天」的概率。各项概率按比例分配，加起来不必等于 100。0 表示从不出现。下次启动游戏时生效。",
+      "text": "La probabilidad de Nublado con RandomWeather activado. Las probabilidades son proporciones, así que no tienen que sumar 100. 0 significa nunca. Se aplica la próxima vez que inicies el juego."
+    },
+    "GameRules.config.Weather.RainChance": {
+      "en": "The chance of Rainy with RandomWeather on. The chances are shares, so they don't have to add up to 100. 0 means never. Takes effect at the next game start.",
+      "zh": "开启 RandomWeather 后「雨天」的概率。各项概率按比例分配，加起来不必等于 100。0 表示从不出现。下次启动游戏时生效。",
+      "text": "La probabilidad de Lluvia con RandomWeather activado. Las probabilidades son proporciones, así que no tienen que sumar 100. 0 significa nunca. Se aplica la próxima vez que inicies el juego."
+    },
+    "GameRules.config.Weather.HeavyRainChance": {
+      "en": "The chance of Heavy Rain with RandomWeather on. The chances are shares, so they don't have to add up to 100. 0 means never. Takes effect at the next game start.",
+      "zh": "开启 RandomWeather 后「暴雨」的概率。各项概率按比例分配，加起来不必等于 100。0 表示从不出现。下次启动游戏时生效。",
+      "text": "La probabilidad de Aguacero con RandomWeather activado. Las probabilidades son proporciones, así que no tienen que sumar 100. 0 significa nunca. Se aplica la próxima vez que inicies el juego."
+    },
+    "GameRules.config.Weather.ContinuousRainChance": {
+      "en": "The chance of Continuous Rain with RandomWeather on. The chances are shares, so they don't have to add up to 100. 0 means never. Takes effect at the next game start.",
+      "zh": "开启 RandomWeather 后「持续阴雨」的概率。各项概率按比例分配，加起来不必等于 100。0 表示从不出现。下次启动游戏时生效。",
+      "text": "La probabilidad de Lluvia persistente con RandomWeather activado. Las probabilidades son proporciones, así que no tienen que sumar 100. 0 significa nunca. Se aplica la próxima vez que inicies el juego."
+    },
+    "GameRules.config.Weather.SmogChance": {
+      "en": "The chance of Heavy Smog with RandomWeather on. The chances are shares, so they don't have to add up to 100. 0 means never. Takes effect at the next game start.",
+      "zh": "开启 RandomWeather 后「大雾霾天」的概率。各项概率按比例分配，加起来不必等于 100。0 表示从不出现。下次启动游戏时生效。",
+      "text": "La probabilidad de Esmog denso con RandomWeather activado. Las probabilidades son proporciones, así que no tienen que sumar 100. 0 significa nunca. Se aplica la próxima vez que inicies el juego."
+    },
+    "GameRules.config.Zombies.NoStrayZombies": {
+      "en": "Stray zombies never wander up to the house between zombie hordes. Zombie hordes still come. Off leaves the game as it is.",
+      "zh": "零散丧尸不会在「尸潮」之间游荡到房子附近。尸潮照常来袭。关闭后与游戏原本相同。",
+      "text": "Los zombis errantes nunca se acercan a la casa entre hordas de zombis. Las hordas de zombis siguen llegando. Desactivado: deja el juego como está."
+    },
+    "GameRules.config.Zombies.NoDoorZombies": {
+      "en": "No more zombies come to wander by the door after the disaster. The ones already there stay until you kill them, and they still join a zombie horde. Off leaves the game as it is.",
+      "zh": "灾难之后不会再有丧尸来门口游荡。已经在门口的丧尸会留到你把它们消灭为止，尸潮来袭时它们仍会加入。关闭后与游戏原本相同。",
+      "text": "Después del desastre ya no vienen más zombis a rondar la puerta. Los que ya están ahí se quedan hasta que los mates, y aún se unen a una horda de zombis. Desactivado: deja el juego como está."
+    },
+    "GameRules.config.Zombies.StrayZombieStartDay": {
+      "en": "The day stray zombies start wandering up to the house. 7 is the default.",
+      "zh": "零散丧尸开始游荡到房子附近的天数。7 为游戏原本的数值。",
+      "text": "El día en que los zombis errantes empiezan a acercarse a la casa. 7 es el valor predeterminado."
+    },
+    "GameRules.config.Zombies.StrayZombieCooldownHours": {
+      "en": "In-game hours after a stray zombie visit before the next one can come. 4 is the default.",
+      "zh": "一次零散丧尸来访后，到下一次可能来访之间的游戏内小时数。4 为游戏原本的数值。",
+      "text": "Horas de juego tras una visita de zombis errantes antes de que pueda llegar la siguiente. 4 es el valor predeterminado."
+    },
+    "GameRules.config.Zombies.StrayZombieMaxPerDay": {
+      "en": "The most stray zombie visits in one day. 3 is the default.",
+      "zh": "一天内零散丧尸来访的最多次数。3 为游戏原本的数值。",
+      "text": "El máximo de visitas de zombis errantes en un día. 3 es el valor predeterminado."
+    },
+    "GameRules.config.Zombies.StrayZombieMaxAlive": {
+      "en": "The most stray zombies around the house at once. No more come until some are killed. 3 is the default.",
+      "zh": "房子附近同时存在的零散丧尸最多数量。在击杀一些之前不会再来。3 为游戏原本的数值。",
+      "text": "El máximo de zombis errantes alrededor de la casa a la vez. No vienen más hasta que mueren algunos. 3 es el valor predeterminado."
+    },
+    "GameRules.config.Zombies.StrayZombieLeaderChance": {
+      "en": "How likely a stray zombie visit is to be led by a crawler, times the normal chance (30% from about day 15 on). 0 means never. 1 is the default.",
+      "zh": "零散丧尸来访时由「爬行者丧尸」带领的几率，为游戏原本的倍数（大约第 15 天起为 30%）。0 为永不出现。1 为游戏原本的数值。",
+      "text": "La probabilidad de que un reptador encabece una visita de zombis errantes, multiplicada por la probabilidad normal (30% desde el día 15, más o menos). 0 significa nunca. 1 es el valor predeterminado."
+    },
+    "GameRules.config.Zombies.StrayZombieLoot": {
+      "en": "How much a killed stray zombie drops. Normally it drops one item. 2 drops two, and 1.5 drops one or two. 0 drops nothing. 1 is the default.",
+      "zh": "击杀零散丧尸掉落的物品，为游戏原本一件的倍数：2 为两件，1.5 为一件或两件。0 为不掉落。1 为游戏原本的数值。",
+      "text": "Cuánto suelta un zombi errante al morir. Normalmente suelta un objeto. Con 2 suelta dos, y con 1.5 suelta uno o dos. Con 0 no suelta nada. 1 es el valor predeterminado."
+    }
+  }
+}

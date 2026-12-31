@@ -5,8 +5,8 @@ Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/2-changes-stay.png?v=2[/img]
-[img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
-[url=https://sldb.core-directive.com/mods/game-rules/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français[/url]
+[img]https://sldb.core-directive.com/media/steam/languages-7.png?v=1[/img]
+[url=https://sldb.core-directive.com/mods/game-rules/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français / Guía de instalación en español[/url]
 
 [h2]Before you subscribe[/h2]
 [list]
@@ -28,7 +28,7 @@ Change some of Survival Log's rules, from restarts and spoilage to stray zombies
 [*][b]Stray zombies:[/b] Turn them off, keep them away from the door, or set when and how often they come.[/*]
 [*][b]Skills, stamina and stimulants:[/b] How fast skills grow, what actions cost in stamina, and how much coffee and stimulants give.[/*]
 [*][b]Maximum stats and books:[/b] Raise your maximum stats, and get more from the books that raise them.[/*]
-[*][b]Settings in six languages[/b] on Mod Manager's Mods screen: English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
+[*][b]Settings in seven languages[/b] on Mod Manager's Mods screen: English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -61,7 +61,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\game-rules.log.
 [*][b]所有区域都打开：[/b]灾难发生时，所有楼层和房间立即打开。[/*]
 [*][b]零散丧尸：[/b]可以关闭，让它们不来门口，或设置它们何时来、多久来一次。[/*]
 [*][b]熟练度、精力和兴奋剂：[/b]获得熟练度的速度、行动消耗的精力，以及咖啡和兴奋剂恢复的精力。[/*]
-[*][b]设置有六种语言，[/b]在 Mod Manager 的「模组」界面显示：英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
+[*][b]设置有七种语言，[/b]在 Mod Manager 的「模组」界面显示：英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本（西班牙文需要 0.53.1）。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
 
 [h2]会用到什么[/h2]
