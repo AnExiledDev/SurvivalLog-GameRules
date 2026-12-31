@@ -235,6 +235,26 @@
       "zh": "「心态（上限）」增加的点数。负数为降低上限。0 为游戏原本的数值。",
       "text": "Points ajoutés à votre moral maximum. Un nombre négatif baisse le maximum. Par défaut : 0."
     },
+    "GameRules.config.Stats.ExtraMaxStamina": {
+      "en": "Points added to your maximum stamina. A negative number lowers the maximum. 0 is the default.",
+      "zh": "「精力（上限）」增加的点数。负数为降低上限。0 为游戏原本的数值。",
+      "text": "Points ajoutés à votre endurance maximum. Un nombre négatif baisse le maximum. Par défaut : 0."
+    },
+    "GameRules.config.Stats.ExtraMaxFitness": {
+      "en": "Points added to your maximum fitness. A negative number lowers the maximum. 0 is the default.",
+      "zh": "「健康（上限）」增加的点数。负数为降低上限。0 为游戏原本的数值。",
+      "text": "Points ajoutés à votre santé maximum. Un nombre négatif baisse le maximum. Par défaut : 0."
+    },
+    "GameRules.config.Stats.ExtraMaxLife": {
+      "en": "Points added to your maximum life. A negative number lowers the maximum. 0 is the default.",
+      "zh": "「生命（上限）」增加的点数。负数为降低上限。0 为游戏原本的数值。",
+      "text": "Points ajoutés à votre vie maximum. Un nombre négatif baisse le maximum. Par défaut : 0."
+    },
+    "GameRules.config.Stats.BookGains": {
+      "en": "How much a book raises a maximum stat, times the normal amount. This is for books that raise one for good, like the Mystery Novel. At 3 you get three times as much from each read. What you gain stays, even if you turn this back down. 1 is the default.",
+      "zh": "读书提高属性上限的数值，为游戏原本的倍数。只影响能永久提高上限的书，比如「推理小说」。3 为每次读完提高三倍。已经提高的上限会保留，之后调低也不会减少。1 为游戏原本的数值。",
+      "text": "Ce que les livres ajoutent à vos statistiques maximum. Multiplie la quantité normale. Concerne les livres qui augmentent un maximum pour de bon, comme le roman policier. À 3, chaque lecture donne trois fois plus. Ce que vous avez gagné reste, même si vous baissez ensuite la valeur. Par défaut : 1."
+    },
     "GameRules.config.Stimulants.StimulantStrength": {
       "en": "How much stamina coffee, Sports Drink, Adrenaline and Stimulants give, times the normal amount. Lattes, cappuccinos and cocktails made with coffee count as coffee. This also covers the stamina Sports Drink and Stimulants keep giving over the next hours. 2 is twice as much, and 0 gives no stamina. 1 is the default.",
       "zh": "「咖啡」、「能量饮料」、「肾上腺激素」和「兴奋剂」恢复的「精力」，为游戏原本的倍数。拿铁、卡布奇诺和用咖啡调的鸡尾酒也算咖啡。能量饮料和兴奋剂在之后几小时内持续恢复的精力也一起调整。2 为两倍，0 为不恢复精力。1 为游戏原本的数值。",

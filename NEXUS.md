@@ -1,5 +1,5 @@
 Name: Game Rules
-Summary: Change the game's rules: no restart limit, slower spoilage, milder mold, rats, sickness and cold, faster skills, cheaper actions, fewer stray zombies, a neighbour who never dies, all areas open and more. About 65 settings for food, skills, stamina, zombies, visitors, morale and weather. Every setting starts at the normal value.
+Summary: Change the game's rules: no restart limit, slower spoilage, milder mold, rats, sickness and cold, faster skills, cheaper actions, fewer stray zombies, a neighbour who never dies, all areas open and more. About 70 settings for food, skills, stamina, zombies, visitors, morale and weather. Every setting starts at the normal value.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/2-changes-stay.png[/img][/center]
@@ -33,7 +33,7 @@ The solar, battery, device power, power cut and Blackout panic settings are now 
 [*][b]Thoughts, morale, crafting and reach[/b]: how often your character thinks out loud, morale from music and perfect harvests, the vase morale limit, full crafting proficiency from lower-level recipes, and how far away you can pick up items.[/*]
 [*][b]Skills and stamina[/b]: how much proficiency skills gain, and how much stamina actions cost.[/*]
 [*][b]Stimulants[/b]: how much stamina coffee, Sports Drink, Adrenaline and Stimulants give, and how many times a day you can use each one. Lattes, cappuccinos and cocktails made with coffee count as coffee.[/*]
-[*][b]Satiety and morale[/b]: raise or lower your maximum satiety and morale.[/*]
+[*][b]Maximum stats and books[/b]: raise or lower your maximum satiety, morale, stamina, fitness and life. Books that raise a maximum stat can raise it by up to 10 times as much.[/*]
 [*][b]Whole-floor heat[/b]: running heaters, AC units and stoves can warm the Indoor zone and the Sunroom together, and the Terrace and the Basement can join. This used to be the Whole Floor Climate mod. Its settings are copied over the first time Game Rules starts, and after that you can delete [font=Courier New]WholeFloorClimate.dll[/font].[/*]
 [/list]
 
@@ -53,7 +53,8 @@ Works in English and Chinese. On Mod Manager's Mods screen, the settings show in
 [*][b]Action stamina cost[/b]: the game still uses the full cost to check whether you have enough stamina for an action, and shows the full cost. Buffs that cut stamina use, and the crash after Adrenaline, work like they normally do.[/*]
 [*][b]Stimulant strength[/b]: item tooltips still show the normal numbers.[/*]
 [*][b]Stimulant daily limit[/b]: each kind of stimulant has its own count, and uses from before you turned the limit on that day do not count.[/*]
-[*][b]Maximum satiety and morale[/b]: when you lower a maximum, a satiety or morale above it comes down the next time that stat changes.[/*]
+[*][b]Maximum stats[/b]: when you lower a maximum, a stat above it comes down the next time that stat changes.[/*]
+[*][b]Book gains[/b]: the book's description still shows the normal number. What you gained stays in your save if you turn the setting down or remove the mod.[/*]
 [*][b]With Vital Signs[/b]: its StaminaDrain multiplies with ActionStaminaCost, and its StaminaGain with StimulantStrength. At 0.5 in both, an action costs a quarter of the normal stamina.[/*]
 [/list]
 
@@ -62,7 +63,7 @@ Works in English and Chinese. On Mod Manager's Mods screen, the settings show in
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.3.26018. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.25.0 or newer. Game Rules does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart, and it lets each world keep its own rules.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -122,7 +123,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-GameRules
 [*][b]想法、心态、生产和拾取[/b]：角色自言自语的频率、听歌和完美收获带来的「心态」、花瓶的心态上限、低等级配方给予全部「熟练度」，以及拾取掉落物的距离。[/*]
 [*][b]熟练度和精力[/b]：技能获得的「熟练度」，以及行动消耗的「精力」。[/*]
 [*][b]兴奋剂[/b]：「咖啡」、「能量饮料」、「肾上腺激素」和「兴奋剂」恢复的「精力」，以及每种每天可以使用的次数。拿铁、卡布奇诺和用咖啡调的鸡尾酒也算咖啡。[/*]
-[*][b]饱腹和心态[/b]：提高或降低「饱腹（上限）」和「心态（上限）」。[/*]
+[*][b]属性上限和书籍[/b]：提高或降低饱腹、心态、精力、健康和生命的上限。能永久提高上限的书，最多可以提高到原本的 10 倍。[/*]
 [*][b]整层供暖[/b]：运行中的电暖器、空调和暖炉可以同时温暖室内和阳光房，露台和地下室也可以加入。这原本是 Whole Floor Climate 模组。Game Rules 第一次启动时会复制它的设置，之后可以删除 [font=Courier New]WholeFloorClimate.dll[/font]。[/*]
 [/list]
 
@@ -142,7 +143,8 @@ Game Rules 不会往存档里写入自己的数据，你可以随时移除它。
 [*][b]行动精力消耗[/b]：游戏仍按原本的消耗判断精力是否足够，显示的也是原本的消耗。减少精力消耗的状态和「肾上腺激素」药效过后的副作用与游戏原本相同。[/*]
 [*][b]兴奋剂效果[/b]：物品说明仍显示游戏原本的数值。[/*]
 [*][b]兴奋剂每日次数[/b]：每种兴奋剂分开计数，当天开启限制之前的使用不计入。[/*]
-[*][b]饱腹和心态上限[/b]：降低上限后，超出新上限的饱腹或心态会在该数值下次变化时降到上限。[/*]
+[*][b]属性上限[/b]：降低上限后，超出新上限的数值会在下次变化时降到上限。[/*]
+[*][b]读书提高上限[/b]：书的说明仍显示原本的数值。已经提高的上限会保留在存档里，调低设置或移除模组后也不会减少。[/*]
 [*][b]与 Vital Signs 一起使用[/b]：它的 StaminaDrain 会与 ActionStaminaCost 相乘，StaminaGain 会与 StimulantStrength 相乘。两者都设为 0.5 时，行动只消耗原本四分之一的精力。[/*]
 [/list]
 
@@ -150,7 +152,7 @@ Game Rules 不会往存档里写入自己的数据，你可以随时移除它。
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.3.26018。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.25.0 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面修改的设置无需重启即可生效，还让每个存档可以保留自己的规则。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]

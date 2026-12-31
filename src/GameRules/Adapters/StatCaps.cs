@@ -7,10 +7,10 @@ using GameRules.Core;
 namespace GameRules.Adapters;
 
 /// <summary>
-/// Adds the extra points to the player's MaxSatiety and MaxMorale. They go on the bonus part of each maximum through
+/// Adds the extra points to the player's maximum satiety, morale, stamina, fitness and life. They go on the bonus part of each maximum through
 /// AttributeComponent.AddStrengtheningValue, the way buffs add theirs, so bonuses from buffs and furniture still come and
 /// go on top. The bonus part is not saved and is cleared when the game reuses the object for a new character (OnCreate,
-/// 0x3083c90), so the mod adds it again. A load (LoadGame, 0x3083760) puts back a satiety or morale above the game's
+/// 0x3083c90), so the mod adds it again. A load (LoadGame, 0x3083760) puts back a stat above the game's
 /// maximum without checking it, and the next stat change would cut it down to the maximum, so the points go back on
 /// right after the load. Both hook targets were checked in GameAssembly.dll: no relative jump or call in their first
 /// 14 bytes. Also keeps <see cref="BodyPatches.HeroId"/> current. The player and their id change only at a start of
@@ -21,10 +21,16 @@ namespace GameRules.Adapters;
 internal static class StatCaps
 {
     private static readonly object Gate = new();
-    private static readonly CapKeeper Satiety = new();
-    private static readonly CapKeeper Morale = new();
-    private static int _extraSatiety;
-    private static int _extraMorale;
+
+    private static readonly Cap[] Caps =
+    {
+        new(AttrName.MaxSatiety, settings => settings.ExtraMaxSatiety),
+        new(AttrName.MaxMorale, settings => settings.ExtraMaxMorale),
+        new(AttrName.MaxStamina, settings => settings.ExtraMaxStamina),
+        new(AttrName.MaxHealth, settings => settings.ExtraMaxFitness),
+        new(AttrName.MaxVitality, settings => settings.ExtraMaxLife),
+    };
+
     private static volatile bool _isChanged = true;
     private static bool _isHooked;
     private static PatchKit? _hooks;
@@ -36,20 +42,19 @@ internal static class StatCaps
 
         lock (Gate)
         {
-            _extraSatiety = settings.ExtraMaxSatiety;
-            _extraMorale = settings.ExtraMaxMorale;
+            foreach (var cap in Caps) cap.Extra = cap.Read(settings);
         }
 
         _isChanged = true;
 
-        if ((settings.ExtraMaxSatiety == 0 && settings.ExtraMaxMorale == 0) || _isHooked) return;
+        if (_isHooked || Array.TrueForAll(Caps, cap => cap.Extra == 0)) return;
 
         _isHooked = true;
 
         hooks.Patch(typeof(StatCaps), typeof(AttributeComponent), "OnCreate", postfix: nameof(Created),
             consequence: "a new game started in the same session may lose the extra maximum");
         hooks.Patch(typeof(StatCaps), typeof(AttributeComponent), "LoadGame", postfix: nameof(Loaded),
-            consequence: "a satiety or morale saved above the game's maximum may drop to it after a load");
+            consequence: "a stat saved above the game's maximum may drop to it after a load");
     }
 
     /// <summary>Added to <see cref="LoadPass.Redos"/>: each start of play may bring a new player id.</summary>
@@ -88,7 +93,7 @@ internal static class StatCaps
     /// <summary>With no extra wanted and none added, there is nothing to add or take back, so the player is not read.</summary>
     private static bool IsAtGameRule()
     {
-        lock (Gate) return _extraSatiety == 0 && _extraMorale == 0 && Satiety.Added == 0 && Morale.Added == 0;
+        lock (Gate) return Array.TrueForAll(Caps, cap => cap.Extra == 0 && cap.Keeper.Added == 0);
     }
 
     private static void Apply(AttributeComponent attributes)
@@ -97,8 +102,7 @@ internal static class StatCaps
 
         lock (Gate)
         {
-            Add(attributes, AttrName.MaxSatiety, Satiety.Next(character, _extraSatiety));
-            Add(attributes, AttrName.MaxMorale, Morale.Next(character, _extraMorale));
+            foreach (var cap in Caps) Add(attributes, cap.Maximum, cap.Keeper.Next(character, cap.Extra));
         }
     }
 
@@ -117,8 +121,7 @@ internal static class StatCaps
 
             lock (Gate)
             {
-                Satiety.Forget(character);
-                Morale.Forget(character);
+                foreach (var cap in Caps) cap.Keeper.Forget(character);
             }
 
             _isChanged = true;
@@ -144,5 +147,23 @@ internal static class StatCaps
         {
             _hooks?.Fail("adding the extra maximum after a load, the next start of play or setting change adds it", ex);
         }
+    }
+
+    /// <summary>One maximum: the points wanted, and the keeper that knows what was already added.</summary>
+    private sealed class Cap
+    {
+        public Cap(AttrName maximum, Func<BodySettings, int> read)
+        {
+            Maximum = maximum;
+            Read = read;
+        }
+
+        public AttrName Maximum { get; }
+
+        public Func<BodySettings, int> Read { get; }
+
+        public CapKeeper Keeper { get; } = new();
+
+        public int Extra { get; set; }
     }
 }

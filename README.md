@@ -30,7 +30,7 @@ The solar, battery, device power, power cut and Blackout panic settings are now 
 - **Thoughts, morale, crafting and reach**: how often your character thinks out loud, morale from music and perfect harvests, the vase morale limit, full crafting proficiency from lower-level recipes, and how far away you can pick up items.
 - **Skills and stamina**: how much proficiency skills gain, and how much stamina actions cost.
 - **Stimulants**: how much stamina coffee, Sports Drink, Adrenaline and Stimulants give, and how many times a day you can use each one. Lattes, cappuccinos and cocktails made with coffee count as coffee.
-- **Satiety and morale**: raise or lower your maximum satiety and morale.
+- **Maximum stats and books**: raise or lower your maximum satiety, morale, stamina, fitness and life. Books that raise a maximum stat can raise it by up to 10 times as much.
 - **Log file**: the mod writes what it changed, and any failure, to `BepInEx\game-rules.log`.
 
 Game Rules adds no data of its own to your save, and you can remove it at any time. Areas opened by **Start with all areas open** stay open in that save after the mod is removed, just like areas you open yourself.
@@ -48,7 +48,8 @@ Game Rules adds no data of its own to your save, and you can remove it at any ti
 - **Action stamina cost**: the game still uses the full cost to check whether you have enough stamina for an action, and shows the full cost. Buffs that cut stamina use, and the crash after Adrenaline, work like they normally do.
 - **Stimulant strength**: item tooltips still show the normal numbers.
 - **Stimulant daily limit**: each kind of stimulant has its own count, and uses from before you turned the limit on that day do not count.
-- **Maximum satiety and morale**: when you lower a maximum, a satiety or morale above it comes down the next time that stat changes.
+- **Maximum stats**: when you lower a maximum, a stat above it comes down the next time that stat changes.
+- **Book gains**: the book's description still shows the normal number. What you gained stays in your save if you turn the setting down or remove the mod.
 - **With Vital Signs**: its `StaminaDrain` multiplies with `ActionStaminaCost`, and its `StaminaGain` with `StimulantStrength`. At 0.5 in both, an action costs a quarter of the normal stamina.
 
 ## Moving from Whole Floor Climate
@@ -57,7 +58,7 @@ The first time it starts, Game Rules copies your heat sharing settings from Whol
 
 ## Requirements
 
-- Survival Log 1.2.24806. It is built for this version, and a game update can break it until the mod is updated.
+- Survival Log 1.3.26018. It is built for this version, and a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.25.0 or newer. Game Rules does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart, and it lets each world keep its own rules.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
@@ -80,7 +81,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.gamerules.cfg`, which is ma
 
 ## Troubleshooting
 
-Check `BepInEx\LogOutput.log` for `===== Game Rules 0.9.8 started`, followed by lines saying what each rule does. A setting changed on the Mods screen writes its line again. The same lines are in `BepInEx\game-rules.log`, which survives restarts. Past 1 MB it is moved to `game-rules.log.1` and started again. A line starting `could not hook` means that rule is off and the game works as normal. A line starting `failed` means one check went wrong, and the normal numbers were used that time.
+Check `BepInEx\LogOutput.log` for `===== Game Rules 0.10.0 started`, followed by lines saying what each rule does. A setting changed on the Mods screen writes its line again. The same lines are in `BepInEx\game-rules.log`, which survives restarts. Past 1 MB it is moved to `game-rules.log.1` and started again. A line starting `could not hook` means that rule is off and the game works as normal. A line starting `failed` means one check went wrong, and the normal numbers were used that time.
 
 ## Feedback and bug reports
 

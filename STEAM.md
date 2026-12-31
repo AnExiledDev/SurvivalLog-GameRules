@@ -14,10 +14,10 @@ Description (Steam BBCode):
 [*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.25.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] installs this mod when you subscribe and removes it when you unsubscribe.[/*]
-[*]Made for Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.3.26018. A game update can break it until the mod is updated.[/*]
 [/list]
 
-Change some of Survival Log's rules, from restarts and spoilage to stray zombies, skills and stamina. Every setting starts at the game's value, so a fresh install changes nothing. Change only what you want. About 65 settings, and each world can keep its own.
+Change some of Survival Log's rules, from restarts and spoilage to stray zombies, skills and stamina. Every setting starts at the game's value, so a fresh install changes nothing. Change only what you want. About 70 settings, and each world can keep its own.
 
 [h2]Features[/h2]
 [list]
@@ -27,6 +27,7 @@ Change some of Survival Log's rules, from restarts and spoilage to stray zombies
 [*][b]Start with all areas open:[/b] Every floor and room is open when the disaster hits.[/*]
 [*][b]Stray zombies:[/b] Turn them off, keep them away from the door, or set when and how often they come.[/*]
 [*][b]Skills, stamina and stimulants:[/b] How fast skills grow, what actions cost in stamina, and how much coffee and stimulants give.[/*]
+[*][b]Maximum stats and books:[/b] Raise your maximum stats, and get more from the books that raise them.[/*]
 [*][b]Settings in six languages[/b] on Mod Manager's Mods screen: English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
@@ -47,7 +48,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\game-rules.log.
 [*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.25.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 会在你订阅时自动安装本模组，取消订阅时自动移除。[/*]
-[*]适用于 Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.3.26018。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 修改 Survival Log 的一些规则，从重生次数、食物腐败到零散丧尸、熟练度和精力。每项设置的默认值都是游戏原本的数值，所以刚装好时什么都不会变，只改你想改的即可。共约 65 项设置，每个世界可以有自己的规则。

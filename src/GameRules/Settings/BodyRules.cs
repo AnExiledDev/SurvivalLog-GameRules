@@ -14,6 +14,7 @@ internal static class BodyRules
     {
         var entries = new Entries(config);
         var limits = new StimulantLimitTable(log);
+        var books = new BookGainsTable(log);
 
         var finder = new StimulantFinder(found =>
         {
@@ -26,6 +27,8 @@ internal static class BodyRules
         LoadPass.Redos.Add(limits.Redo);
         RulesTicker.Checks.Add(StatCaps.Tick);
         LoadPass.Redos.Add(StatCaps.Redo);
+        RulesTicker.Checks.Add(books.Tick);
+        LoadPass.Redos.Add(books.Redo);
 
         LiveSettings.Watch(() =>
         {
@@ -33,6 +36,7 @@ internal static class BodyRules
 
             finder.Use(settings);
             limits.Use(settings);
+            books.Use(settings);
             BodyPatches.Use(hooks, settings);
             StatCaps.Use(hooks, settings);
             Report(settings, log);
@@ -44,7 +48,9 @@ internal static class BodyRules
         log(Times(settings.SkillXp, "skills gain {0}x the game's XP", "skills gain the game's XP"));
         log(Times(settings.ActionStaminaCost, "actions cost {0}x the game's stamina", "actions cost the game's stamina"));
         log(Times(settings.StimulantStrength, "stimulants give {0}x the game's stamina", "stimulants give the game's stamina"));
-        log($"maximum satiety {Points(settings.ExtraMaxSatiety)}, maximum morale {Points(settings.ExtraMaxMorale)}");
+        log($"maximum satiety {Points(settings.ExtraMaxSatiety)}, maximum morale {Points(settings.ExtraMaxMorale)}, " +
+            $"maximum stamina {Points(settings.ExtraMaxStamina)}, maximum fitness {Points(settings.ExtraMaxFitness)}, " +
+            $"maximum life {Points(settings.ExtraMaxLife)}");
     }
 
     private static string Times(float factor, string changed, string game) =>
@@ -60,6 +66,10 @@ internal static class BodyRules
         private readonly ConfigEntry<int> _stimulantDailyLimit;
         private readonly ConfigEntry<int> _extraMaxSatiety;
         private readonly ConfigEntry<int> _extraMaxMorale;
+        private readonly ConfigEntry<int> _extraMaxStamina;
+        private readonly ConfigEntry<int> _extraMaxFitness;
+        private readonly ConfigEntry<int> _extraMaxLife;
+        private readonly ConfigEntry<int> _bookGains;
 
         public Entries(ConfigFile config)
         {
@@ -95,10 +105,31 @@ internal static class BodyRules
                     "Points added to your maximum morale. A negative number lowers the maximum. 0 is the default.\n" +
                     "「心态（上限）」增加的点数。负数为降低上限。0 为游戏原本的数值。",
                     new AcceptableValueRange<int>(-50, 400), SettingTags.WorldRule));
+            _extraMaxStamina = config.Bind("Stats", "ExtraMaxStamina", game.ExtraMaxStamina,
+                new ConfigDescription(
+                    "Points added to your maximum stamina. A negative number lowers the maximum. 0 is the default.\n" +
+                    "「精力（上限）」增加的点数。负数为降低上限。0 为游戏原本的数值。",
+                    new AcceptableValueRange<int>(-50, 400), SettingTags.WorldRule));
+            _extraMaxFitness = config.Bind("Stats", "ExtraMaxFitness", game.ExtraMaxFitness,
+                new ConfigDescription(
+                    "Points added to your maximum fitness. A negative number lowers the maximum. 0 is the default.\n" +
+                    "「健康（上限）」增加的点数。负数为降低上限。0 为游戏原本的数值。",
+                    new AcceptableValueRange<int>(-50, 400), SettingTags.WorldRule));
+            _extraMaxLife = config.Bind("Stats", "ExtraMaxLife", game.ExtraMaxLife,
+                new ConfigDescription(
+                    "Points added to your maximum life. A negative number lowers the maximum. 0 is the default.\n" +
+                    "「生命（上限）」增加的点数。负数为降低上限。0 为游戏原本的数值。",
+                    new AcceptableValueRange<int>(-50, 400), SettingTags.WorldRule));
+            _bookGains = config.Bind("Stats", "BookGains", game.BookGains,
+                new ConfigDescription(
+                    "How much a book raises a maximum stat, times the normal amount. This is for books that raise one for good, like the Mystery Novel. At 3 you get three times as much from each read. What you gain stays, even if you turn this back down. 1 is the default.\n" +
+                    "读书提高属性上限的数值，为游戏原本的倍数。只影响能永久提高上限的书，比如「推理小说」。3 为每次读完提高三倍。已经提高的上限会保留，之后调低也不会减少。1 为游戏原本的数值。",
+                    new AcceptableValueRange<int>(1, 10), SettingTags.WorldRule));
 
             All = new ConfigEntryBase[]
             {
                 _skillXp, _actionStaminaCost, _stimulantStrength, _stimulantDailyLimit, _extraMaxSatiety, _extraMaxMorale,
+                _extraMaxStamina, _extraMaxFitness, _extraMaxLife, _bookGains,
             };
         }
 
@@ -110,6 +141,10 @@ internal static class BodyRules
             _stimulantStrength.Value,
             _stimulantDailyLimit.Value,
             _extraMaxSatiety.Value,
-            _extraMaxMorale.Value);
+            _extraMaxMorale.Value,
+            _extraMaxStamina.Value,
+            _extraMaxFitness.Value,
+            _extraMaxLife.Value,
+            _bookGains.Value);
     }
 }

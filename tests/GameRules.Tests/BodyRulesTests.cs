@@ -430,3 +430,65 @@ public sealed class BodySettingsTests
         Assert.True((BodySettings.Game with { StimulantDailyLimit = 1 }).NeedsStimulants);
     }
 }
+
+public sealed class BookGainsTests
+{
+    private const int MaxStamina = 13;
+    private const int MaxSatiety = 11;
+    private static readonly BuffLists Empty = new(Array.Empty<int>(), Array.Empty<int>(), Array.Empty<int>());
+
+    [Fact]
+    public void At_the_games_gain_the_row_is_left_alone()
+    {
+        Assert.Null(BookGains.Lists(Empty, new[] { 3005, MaxStamina }, times: 1));
+    }
+
+    [Fact]
+    public void A_book_at_three_times_gives_its_buff_two_more_times()
+    {
+        var lists = BookGains.Lists(Empty, new[] { 3005, MaxStamina }, times: 3)!;
+
+        Assert.Equal(new[] { MaxStamina, MaxStamina }, lists.Buffs);
+        Assert.Equal(new[] { 1, 1 }, lists.TargetTypes);
+        Assert.Equal(new[] { 0, 0 }, lists.TargetIds);
+    }
+
+    [Fact]
+    public void A_book_that_raises_every_stat_doubles_each_of_them()
+    {
+        var all = new[] { 11, 12, 13, 14, 15 };
+        var game = new BuffLists(all, new[] { 1, 1, 1, 1, 1 }, new[] { 0, 0, 0, 0, 0 });
+
+        var lists = BookGains.Lists(game, new[] { 3010, 0 }, times: 2)!;
+
+        Assert.All(all, buff => Assert.Equal(2, lists.Buffs.Count(given => given == buff)));
+        Assert.Equal(lists.Buffs.Count, lists.TargetTypes.Count);
+        Assert.Equal(lists.Buffs.Count, lists.TargetIds.Count);
+    }
+
+    [Fact]
+    public void A_books_other_buffs_are_kept_and_given_once()
+    {
+        var game = new BuffLists(new[] { 90 }, new[] { 2 }, new[] { 7 });
+
+        var lists = BookGains.Lists(game, new[] { 0, MaxSatiety }, times: 2)!;
+
+        Assert.Equal(new[] { 90, MaxSatiety }, lists.Buffs);
+        Assert.Equal(new[] { 2, 1 }, lists.TargetTypes);
+        Assert.Equal(new[] { 7, 0 }, lists.TargetIds);
+    }
+
+    [Fact]
+    public void A_book_that_raises_no_maximum_is_left_alone()
+    {
+        Assert.Null(BookGains.Lists(Empty, new[] { 3011, 0 }, times: 5));
+    }
+
+    [Fact]
+    public void Lists_that_do_not_line_up_are_left_alone()
+    {
+        var game = new BuffLists(new[] { MaxSatiety }, Array.Empty<int>(), Array.Empty<int>());
+
+        Assert.Null(BookGains.Lists(game, new[] { 0, MaxStamina }, times: 2));
+    }
+}

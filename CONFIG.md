@@ -203,8 +203,14 @@ The first time Game Rules starts, it copies these three from Whole Floor Climate
 | --- | --- | --- |
 | `ExtraMaxSatiety` | `0` | Points added to your maximum satiety. At 50 you can eat 50 more before you are full. A negative number lowers it. -50 to 400. |
 | `ExtraMaxMorale` | `0` | Points added to your maximum morale. A negative number lowers it. -50 to 400. |
+| `ExtraMaxStamina` | `0` | Points added to your maximum stamina. A negative number lowers it. -50 to 400. |
+| `ExtraMaxFitness` | `0` | Points added to your maximum fitness. A negative number lowers it. -50 to 400. |
+| `ExtraMaxLife` | `0` | Points added to your maximum life. A negative number lowers it. -50 to 400. |
+| `BookGains` | `1` | How much a book raises a maximum stat, times the normal amount. This is for books that raise one for good, like the Mystery Novel. At 3 you get three times as much from each read. 1 to 10. |
 
-When you lower a maximum, a satiety or morale above the new maximum comes down to it the next time that stat changes.
+What you gain from books is saved in your game. It stays if you turn `BookGains` back down or remove the mod. The book's own description still shows the normal number. The game counts at most 200 gains of each kind, so at 10 you reach that limit after 20 reads.
+
+When you lower a maximum, a stat above the new maximum comes down to it the next time that stat changes.
 
 ## Reach
 

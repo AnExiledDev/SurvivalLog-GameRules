@@ -4,7 +4,7 @@ using System.Globalization;
 namespace GameRules.Core;
 
 /// <summary>
-/// The settings for skill XP, stamina, stimulants and the satiety and morale maximums. Multipliers of 1, a daily
+/// The settings for skill XP, stamina, stimulants, the maximum stats and what books add to them. Multipliers of 1, a daily
 /// limit of 0 and extra points of 0 are the game's rules and change nothing.
 /// </summary>
 public sealed record BodySettings(
@@ -13,7 +13,11 @@ public sealed record BodySettings(
     float StimulantStrength,
     int StimulantDailyLimit,
     int ExtraMaxSatiety,
-    int ExtraMaxMorale)
+    int ExtraMaxMorale,
+    int ExtraMaxStamina,
+    int ExtraMaxFitness,
+    int ExtraMaxLife,
+    int BookGains)
 {
     public static BodySettings Game { get; } = new(
         SkillXp: 1f,
@@ -21,7 +25,11 @@ public sealed record BodySettings(
         StimulantStrength: 1f,
         StimulantDailyLimit: 0,
         ExtraMaxSatiety: 0,
-        ExtraMaxMorale: 0);
+        ExtraMaxMorale: 0,
+        ExtraMaxStamina: 0,
+        ExtraMaxFitness: 0,
+        ExtraMaxLife: 0,
+        BookGains: 1);
 
     /// <summary>True while a stimulant setting is on, so the stimulant items have to be found in the game's tables.</summary>
     public bool NeedsStimulants => StimulantStrength != 1f || StimulantDailyLimit > 0;
